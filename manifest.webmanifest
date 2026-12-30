@@ -1,0 +1,25 @@
+{
+  "id": "upgrade-knowledge-app", "name": "upgrade", "short_name": "upgrade",
+  "description": "Seven sourced ideas a day, drawn as technical drawings.",
+  "lang": "en", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#08171A", "theme_color": "#08171A", "categories": ["education", "books"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screen-1.png", "sizes": "824x1736", "type": "image/png", "form_factor": "narrow", "label": "Daily round" },
+    { "src": "screen-2.png", "sizes": "824x1736", "type": "image/png", "form_factor": "narrow", "label": "Idea card" },
+    { "src": "screen-3.png", "sizes": "824x1736", "type": "image/png", "form_factor": "narrow", "label": "Favourites" }
+  ],
+  "shortcuts": [
+    { "name": "Quiz", "url": "./?view=quiz", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Favourites", "url": "./?view=favs", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Clippings", "url": "./?view=clips", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": {
+    "action": "./share", "method": "POST", "enctype": "multipart/form-data",
+    "params": { "title": "title", "text": "text", "url": "url", "files": [{ "name": "file", "accept": ["application/json", ".json", "text/plain", ".txt"] }] }
+  }
+}
