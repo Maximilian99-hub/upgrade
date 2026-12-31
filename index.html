@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.5.1-83450161">
+<meta name="build" content="1.6.0-565dd68e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -56,6 +56,8 @@ html[lang=en] .lang i:first-child,html[lang=de] .lang i:last-child{background:va
 .draw{position:relative;height:min(calc(var(--vh)*.42),calc((min(100vw,560px) - 2*var(--pad))*.75));flex:none;margin:2px 0 14px}
 .draw::before{content:"";position:absolute;inset:-6px;background:linear-gradient(#ffffff09 1px,transparent 1px) 50% 0/100% 18px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 50% 0/18px 100%;-webkit-mask:radial-gradient(75% 75% at 50% 48%,#000 45%,transparent);mask:radial-gradient(75% 75% at 50% 48%,#000 45%,transparent)}
 .draw .sk{position:relative;display:block;width:100%;height:100%;overflow:visible}
+/* Meer, Boden und Berge laufen seitlich aus dem Bild, aber nie nach unten in die Überschrift */
+:is(.draw,.qpic) .sk:not(.tree,.stack){clip-path:inset(-90px -700px 0)}
 .card>h2{font-size:calc(34px*var(--fs));margin-bottom:9px}
 .txt{color:var(--ink2)}html[lang=de] :is(.txt,.more p,.gist){hyphens:auto}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
@@ -64,6 +66,16 @@ html[lang=en] .lang i:first-child,html[lang=de] .lang i:last-child{background:va
 .dots{display:inline-flex;gap:4px;flex:none}.dots i{width:10.5px;height:10.5px;border-radius:50%;border:1.6px solid var(--brass)}.dots i.f{background:var(--brass)}
 .more section{margin-top:14px}.more h3{color:var(--ink);margin-bottom:2px}.more p{color:var(--ink2)}
 .more .try{border-left:2px solid var(--ac);padding-left:14px}.try .btn{margin-top:10px}.try .note{margin-top:6px}
+/* Bücher: Kernaussagen in der Vertiefung, Buchseite, Regal */
+.bkt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:8px 0 9px;color:var(--ink)}.bkt .ic:first-child{width:27px;height:27px;color:var(--brass)}.bkt .ic:last-child{width:18px;height:18px;color:var(--ink3)}.bkt span{flex:1}.bkt b{display:block;font:600 calc(20px*var(--fs))/1.1 var(--cond)}.bkt small,.bya{color:var(--ink3);font-size:calc(15px*var(--fs));line-height:1.35}
+.key{list-style:none;margin:0;padding:0}.key li{position:relative;padding:7px 0 7px 27px;color:var(--ink2);border-top:1px solid var(--line)}.key li::before{content:"";position:absolute;left:1px;top:calc(7px + .72em);width:14px;border-top:2px solid var(--brass)}html[lang=de] :is(.key li,.cav){hyphens:auto}
+.more p.cav,.cav{margin-top:5px;padding-top:9px;border-top:1.4px dashed var(--line);color:var(--ink3);font-size:calc(15.5px*var(--fs));line-height:1.42}.cav b{font:600 calc(16px*var(--fs))/1.2 var(--cond);color:var(--ink2);margin-right:8px}
+.bookp h3{margin:18px 0 6px}.bookp .bya{color:var(--ink2);margin-top:4px}.bookp .bya small{color:var(--ink3);font-size:inherit}.bookp .grid{margin-top:10px}.bookp .pic,.bookp .tile .pic{background:var(--bg)}
+.shd{color:var(--ink3);font-size:calc(15px*var(--fs));margin-top:3px}.shl{display:flex;align-items:center;gap:7px;margin-top:16px;font:500 calc(16px*var(--fs))/1.1 var(--cond);color:var(--ink3)}.shl .pl{width:19px;height:19px;color:var(--ink2)}
+.shelf{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;margin:2px calc(-1*var(--pad)) 0;padding:8px var(--pad) 0;scrollbar-width:none;border-bottom:2px solid var(--sk2);box-shadow:0 7px 0 -5px var(--line)}.shelf::-webkit-scrollbar{display:none}
+.spine{--c:color-mix(in srgb,var(--ac) 26%,var(--bg));flex:none;writing-mode:vertical-rl;text-orientation:sideways;display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w);height:calc(172px + 7px*var(--h));padding:13px 0;border:1.5px solid var(--ac);border-bottom:0;border-radius:3px 3px 0 0;color:var(--ink);background:linear-gradient(var(--ac),var(--ac)) 0 6px/100% 1.2px no-repeat,linear-gradient(var(--ac),var(--ac)) 0 calc(100% - 7px)/100% 1.2px no-repeat,linear-gradient(0deg,var(--c) var(--r),var(--bg2) var(--r))}
+.spine b{flex:1;font:600 calc(16.5px*min(var(--fs),1.05))/1.12 var(--cond);max-height:none;overflow:hidden}.spine small{flex:none;font:500 13.5px/1 var(--cond);color:var(--ac)}.spine:active{background-color:var(--bg2);transform:translateY(-6px)}
+.line span small{display:block;margin-top:2px;color:var(--ink3);font:400 calc(14.5px*var(--fs))/1.3 var(--body)}
 .rel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.rel button{text-align:left;display:flex;flex-direction:column;gap:6px;font:600 calc(17px*var(--fs))/1.12 var(--cond)}.rel .sk{width:100%;aspect-ratio:4/3;background:var(--bg2);border-radius:6px;padding:6px;pointer-events:none}.rel .sk path{stroke-width:2.6}.rel .sk .t,.rel .sk .h,.rel .sk .x{stroke-width:1.2}.inst{margin-top:14px;align-self:flex-start}
 .src{margin-top:12px;font-size:calc(12.5px*var(--fs));line-height:1.36;color:var(--ink3)}.src p+p{margin-top:4px}.src a{text-decoration:none;color:#9db3b0}
 .tight .more[hidden]~.src p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -306,6 +318,14 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       share: "Share",
       deeper: "Go deeper",
       less: "Show less",
+      takeaways: "Key takeaways",
+      caution: "Caution",
+      shelf: "Bookshelf",
+      shelfD: (n) => `${n} books behind the cards. A spine fills up as you read its cards.`,
+      books: "Books",
+      bookCards: "Cards on this book",
+      bookA: (a, b, n, r) => `${a}, ${b}. ${n === 1 ? "1 card" : `${n} cards`}, ${r} read`,
+      edition: (d) => `German edition: ${d}`,
       basics: "The basics",
       behind: "Behind it",
       limits: "Where it stops",
@@ -477,7 +497,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       importOk: (f2, c) => `Loaded ${f2} favourites and ${c} clippings. Nothing was deleted.`,
       importBad: "This file is neither an upgrade backup nor a card pack.",
       importRead: "The file could not be read.",
-      newCards: (n, p) => `${n} new cards have arrived. ${p}. They come first.`,
+      newCards: (n, p) => `${n} new cards have arrived. ${p}. They are now shown more often.`,
       app: "App",
       version: "Version",
       offlineYes: "Ready for offline use",
@@ -493,7 +513,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       noBackup: "No backup yet",
       evTitle: "How solid is this?",
       evNote: "The dots rate the statement on the card, not the myth it corrects.",
-      evL: ["", "Contested. The evidence points in different directions.", "Preliminary. One study, a small sample or a model.", "Solid. Good evidence with known limits.", "Well established. Complete data or several independent lines of evidence."],
+      evL: ["", "Contested. The evidence points in different directions.", "Preliminary. One study, a small sample, a model or experience from practice.", "Solid. Good evidence with known limits.", "Well established. Complete data or several independent lines of evidence."],
       shareCard: "Share card",
       shareText: "As text",
       shareImage: "As image",
@@ -528,6 +548,14 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       share: "Teilen",
       deeper: "Mehr dazu",
       less: "Weniger",
+      takeaways: "Kernaussagen",
+      caution: "Vorbehalt",
+      shelf: "Bücherregal",
+      shelfD: (n) => `${n} Bücher hinter den Karten. Ein Rücken füllt sich, während Du die Karten dazu liest.`,
+      books: "Bücher",
+      bookCards: "Karten zu diesem Buch",
+      bookA: (a, b, n, r) => `${a}, ${b}. ${n === 1 ? "1 Karte" : `${n} Karten`}, ${r} gelesen`,
+      edition: (d) => `Deutsche Ausgabe: ${d}`,
       basics: "Grundlagen",
       behind: "Dahinter",
       limits: "Grenzen",
@@ -699,7 +727,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       importOk: (f2, c) => `${f2} Favoriten und ${c} Fundstücke geladen. Nichts wurde gelöscht.`,
       importBad: "Diese Datei ist weder eine Sicherung noch ein Kartenpaket von upgrade.",
       importRead: "Die Datei ließ sich nicht lesen.",
-      newCards: (n, p) => `${n} neue Karten sind da. ${p}. Sie kommen zuerst.`,
+      newCards: (n, p) => `${n} neue Karten sind da. ${p}. Sie kommen ab jetzt bevorzugt.`,
       app: "App",
       version: "Version",
       offlineYes: "Bereit für Offline-Nutzung",
@@ -715,7 +743,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       noBackup: "Noch keine Sicherung",
       evTitle: "Wie gut ist das belegt?",
       evNote: "Die Punkte bewerten die Aussage der Karte, nicht den Mythos, den sie korrigiert.",
-      evL: ["", "Umstritten. Die Belege weisen in verschiedene Richtungen.", "Vorläufig. Eine Studie, eine kleine Stichprobe oder ein Modell.", "Solide. Gute Belege mit bekannten Grenzen.", "Gut gesichert. Vollständige Daten oder mehrere unabhängige Belege."],
+      evL: ["", "Umstritten. Die Belege weisen in verschiedene Richtungen.", "Vorläufig. Eine Studie, eine kleine Stichprobe, ein Modell oder Erfahrung aus der Praxis.", "Solide. Gute Belege mit bekannten Grenzen.", "Gut gesichert. Vollständige Daten oder mehrere unabhängige Belege."],
       shareCard: "Karte teilen",
       shareText: "Als Text",
       shareImage: "Als Bild",
@@ -757,6 +785,8 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     archive: ["Archive study", "Archivstudie"],
     docs: ["Historical record", "Historische Quellen"],
     data: ["Complete data", "Vollständige Daten"],
+    practice: ["Rule from practice", "Erfahrungsregel"],
+    survey: ["Survey", "Umfrage"],
     official: ["Official record", "Offizielle Dokumente"],
     physics: ["Measured physics", "Gemessene Physik"],
     replic: ["Multi-lab replication", "Replikation in vielen Laboren"],
@@ -771,7 +801,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.5.1";
+  var APP_VERSION = "1.6.0";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1 },
@@ -915,6 +945,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   init_db();
   var packs = /* @__PURE__ */ new Map();
   var cards = /* @__PURE__ */ new Map();
+  var books = /* @__PURE__ */ new Map();
   var FORMAT = "upgrade-pack";
   var TAGS = /* @__PURE__ */ new Set(["g", "path", "text", "tspan", "circle", "ellipse", "rect", "line", "polyline", "polygon"]);
   var ATTR = /* @__PURE__ */ new Set(["class", "d", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "width", "height", "points", "transform", "text-anchor", "opacity"]);
@@ -966,18 +997,29 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     if (!c || typeof c !== "object" || !str(c.id, 80)) return null;
     const en = side(c.en), de = side(c.de);
     if (!en.t && !de.t) return null;
-    return { id: str(c.id, 80), topic: TOPICS[c.topic] ? c.topic : "ideas", lv: [1, 2, 3].includes(c.lv) ? c.lv : 2, ev: [Math.min(4, Math.max(1, +c.ev?.[0] || 2)), str(c.ev?.[1], 20) || "single"], tags: (Array.isArray(c.tags) ? c.tags : []).map((x) => str(x, 40)).filter(Boolean), en: en.t ? en : de, de: de.t ? de : en, src: (Array.isArray(c.src) ? c.src : []).map((s) => [str(s?.[0], 600), /^https?:\/\//.test(s?.[1]) ? str(s[1], 600) : ""]).filter((s) => s[0]), rel: (Array.isArray(c.rel) ? c.rel : []).filter((x) => typeof x === "string").slice(0, 3), sk: str(c.sk, 6e4), est: normEst(c.est, en, de), pack };
+    return { id: str(c.id, 80), topic: TOPICS[c.topic] ? c.topic : "ideas", lv: [1, 2, 3].includes(c.lv) ? c.lv : 2, ev: [Math.min(4, Math.max(1, +c.ev?.[0] || 2)), str(c.ev?.[1], 20) || "single"], tags: (Array.isArray(c.tags) ? c.tags : []).map((x) => str(x, 40)).filter(Boolean), en: en.t ? en : de, de: de.t ? de : en, src: (Array.isArray(c.src) ? c.src : []).map((s) => [str(s?.[0], 600), /^https?:\/\//.test(s?.[1]) ? str(s[1], 600) : ""]).filter((s) => s[0]), rel: (Array.isArray(c.rel) ? c.rel : []).filter((x) => typeof x === "string").slice(0, 3), sk: str(c.sk, 6e4), est: normEst(c.est, en, de), bk: str(c.bk, 40), pack };
   }
+  var normBook = (b) => {
+    const s = (o) => ({ k: (Array.isArray(o?.k) ? o.k : []).map((x) => str(x, 300)).filter(Boolean).slice(0, 8), c: str(o?.c, 300) });
+    if (!b || !str(b.id, 40) || !str(b.ti, 200)) return null;
+    const en = s(b.en), de = s(b.de);
+    return { id: str(b.id, 40), ti: str(b.ti, 200), s: str(b.s, 60), dt: str(b.dt, 200), au: str(b.au, 120), y: +b.y || "", lv: [1, 2, 3].includes(b.lv) ? b.lv : 2, en: en.k.length ? en : de, de: de.k.length ? de : en, more: (Array.isArray(b.more) ? b.more : []).filter((x) => typeof x === "string") };
+  };
   function normPack(p) {
     if (!p || p.format !== FORMAT || !Array.isArray(p.cards) || !str(p.id, 60)) return null;
     const two = (o) => ({ en: str(o?.en, 200) || str(o?.de, 200), de: str(o?.de, 200) || str(o?.en, 200) });
     const list = p.cards.map((c) => normCard(c, p.id)).filter(Boolean);
     if (!list.length) return null;
-    return { format: FORMAT, schema: 1, id: str(p.id, 60), version: +p.version || 1, date: str(p.date, 20), title: two(p.title), cards: list, collections: (Array.isArray(p.collections) ? p.collections : []).map((k) => ({ id: str(k.id, 60), title: two(k.title), about: two(k.about), cards: (k.cards || []).filter((x) => typeof x === "string") })).filter((k) => k.id && k.cards.length) };
+    return { format: FORMAT, schema: 1, id: str(p.id, 60), version: +p.version || 1, date: str(p.date, 20), title: two(p.title), cards: list, books: (Array.isArray(p.books) ? p.books : []).map(normBook).filter(Boolean), collections: (Array.isArray(p.collections) ? p.collections : []).map((k) => ({ id: str(k.id, 60), title: two(k.title), about: two(k.about), cards: (k.cards || []).filter((x) => typeof x === "string") })).filter((k) => k.id && k.cards.length) };
   }
+  var ordered = () => [...packs.values()].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
   function rebuild() {
     cards.clear();
-    for (const p of packs.values()) for (const c of p.cards) cards.set(c.id, c);
+    books.clear();
+    for (const p of ordered()) {
+      for (const c of p.cards) if (!cards.has(c.id)) cards.set(c.id, c);
+      for (const b of p.books) if (!books.has(b.id)) books.set(b.id, b);
+    }
   }
   function addPack(raw, src) {
     const p = normPack(raw);
@@ -994,7 +1036,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     rebuild();
   }
   async function loadPacks() {
-    const list = JSON.parse("[\"cards-01.json\",\"cards-02.json\",\"cards-03.json\"]");
+    const list = JSON.parse("[\"cards-01.json\",\"cards-02.json\",\"cards-03.json\",\"cards-04.json\"]");
     if (PREVIEW) for (const el2 of document.querySelectorAll("script[data-pack]")) {
       try {
         addPack(JSON.parse(el2.textContent), "app");
@@ -1012,14 +1054,17 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   }
   var card = (id) => cards.get(id) || S.favs[id]?.card || null;
   var allCards = () => [...cards.values()];
-  var collections = () => [...packs.values()].flatMap((p) => p.collections.map((k) => ({ ...k, cards: k.cards.filter((id) => cards.has(id)) }))).filter((k) => k.cards.length);
+  var fromBook = (b) => allCards().filter((c) => c.bk === b.id);
+  var bookCards = (b) => [...fromBook(b), ...b.more.map((id) => cards.get(id)).filter(Boolean)];
+  var bookName = (b) => [b.ti, b.dt, b.au].filter(Boolean).join(" ");
+  var collections = () => ordered().flatMap((p) => p.collections.map((k) => ({ ...k, cards: k.cards.filter((id) => cards.has(id)) }))).filter((k) => k.cards.length);
   var fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
   var idx = /* @__PURE__ */ new WeakMap();
   var indexOf = (c) => {
     let i = idx.get(c);
     if (!i) {
       const j = (o) => [o.t, o.x, o.b, o.m, o.l, o.g].filter(Boolean).join(" ");
-      i = { t: fold(c.en.t + " " + c.de.t), g: fold(c.tags.join(" ") + " " + TOPICS[c.topic].en + " " + TOPICS[c.topic].de + " " + T.en.lv[lvOf(c)] + " " + T.de.lv[lvOf(c)]), x: fold(j(c.en) + " " + j(c.de) + " " + c.src.map((s) => s[0]).join(" ")) };
+      i = { t: fold(c.en.t + " " + c.de.t), g: fold(c.tags.join(" ") + " " + (books.has(c.bk) ? bookName(books.get(c.bk)) + " " : "") + TOPICS[c.topic].en + " " + TOPICS[c.topic].de + " " + T.en.lv[lvOf(c)] + " " + T.de.lv[lvOf(c)]), x: fold(j(c.en) + " " + j(c.de) + " " + c.src.map((s) => s[0]).join(" ")) };
       idx.set(c, i);
     }
     return i;
@@ -1060,14 +1105,18 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     const core = Object.keys(TOPICS).filter((k) => TOPICS[k].core), sur = Object.keys(TOPICS).filter((k) => !TOPICS[k].core);
     const by = {};
     for (const c of pool) (by[c.topic] ??= []).push(c);
-    const key = (c) => S.seen[c.id] ? 1e6 + Date.parse(S.seen[c.id].last) / 864e5 : 0;
-    for (const k in by) by[k] = by[k].map((c) => [key(c), -Math.log(1 - r()) / [1, 2, 1.4, 1][lvOf(c)], c]).sort((a2, b2) => a2[0] - b2[0] || a2[1] - b2[1]).map((a2) => a2[2]);
+    const top = ordered()[0]?.id, key = (c) => S.seen[c.id] ? 1e6 + Date.parse(S.seen[c.id].last) / 864e5 : 0;
+    for (const k in by) by[k] = by[k].map((c) => [key(c), -Math.log(1 - r()) / ([1, 2, 1.4, 1][lvOf(c)] * (c.pack === top ? 3 : 1)), c]).sort((a2, b2) => a2[0] - b2[0] || a2[1] - b2[1]).map((a2) => a2[2]);
+    const w = Object.fromEntries(Object.keys(by).map((k) => {
+      const u = by[k].filter((c) => !key(c)).length;
+      return [k, mix2 === "topic" ? 1 : Math.sqrt(u || by[k].length) * (mix2 === "full" || !TOPICS[k]?.core ? 0.7 + r() * 0.6 : 1)];
+    })), load = (used, k) => ((used[k] || 0) + 1) / w[k];
     const take = (ks, m, fresh) => {
       const out = [], used = {};
       while (out.length < m) {
         const av = ks.filter((k2) => by[k2]?.length && (!fresh || !key(by[k2][0])));
         if (!av.length) break;
-        av.sort((a2, b2) => (key(by[a2][0]) > 0) - (key(by[b2][0]) > 0) || (used[a2] || 0) - (used[b2] || 0) || r() - 0.5);
+        av.sort((a2, b2) => (key(by[a2][0]) > 0) - (key(by[b2][0]) > 0) || load(used, a2) - load(used, b2) || r() - 0.5);
         const k = av[0];
         used[k] = (used[k] || 0) + 1;
         out.push(by[k].shift());
@@ -1166,6 +1215,8 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     copy: "M8.5 8.5h11v11h-11zM5 15.5v-11h11",
     link: "M10 14l8-8M12.5 5.5H18.5V11.5M16 14v5H5V8h5",
     pen: "M5 19l1-4L16.5 4.5l3 3L9 18z",
+    book: "M6 3.5h12.5v17H6a1.8 1.8 0 0 1 0-3.6h12.5M4.2 18.6V5.3A1.8 1.8 0 0 1 6 3.5",
+    next: "M9.5 5l7 7-7 7",
     quiz: "M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.1-1.5 2.3M12 18.2v.1"
   };
   var icon = (n, c = "") => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -1881,15 +1932,24 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     const src = c.src.map(([s, u]) => `<p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s)}</a>` : esc(s)}</p>`).join("");
     return `<div class="draw">${svg(c)}</div><h2>${esc(o.t)}</h2>${resultHtml(c, fresh)}<p class="txt">${esc(o.x)}</p>
 <div class="row">${deep.length ? `<button class="deep" aria-expanded="${!!open}">${esc(open ? t("less") : t("deeper"))}</button>` : "<span></span>"}<button class="ev" aria-label="${esc(evName(c))}, ${c.ev[0]}/4">${dots(c.ev[0])}<span>${esc(evName(c))}</span></button></div>
-<div class="more"${open ? "" : " hidden"}>${deep.map(([k, v]) => `<section><h3>${esc(t(k))}</h3><p>${esc(v)}</p></section>`).join("")}${o.y ? tryHtml(c, o) : ""}${relHtml(c)}</div>
+<div class="more"${open ? "" : " hidden"}>${deep.map(([k, v]) => `<section><h3>${esc(t(k))}</h3><p>${esc(v)}</p></section>`).join("")}${bookHtml(c)}${o.y ? tryHtml(c, o) : ""}${relHtml(c)}</div>
 <div class="src">${src}</div>
 <div class="acts"><button data-a="fav" aria-pressed="${isFav(c.id)}">${icon("favs")}<span>${esc(isFav(c.id) ? t("saved") : t("save"))}</span></button>${isFav(c.id) ? `<button data-a="folder">${icon("folder")}<span>${esc(t("folder"))}</span></button>` : ""}<button data-a="share">${icon("share")}<span>${esc(t("share"))}</span></button>${home ? `<button data-a="home" class="end">${icon("top")}<span>${esc(t("home"))}</span></button>` : ""}</div>`;
   }
+  var author = (b) => lang() === "de" ? b.au.replace(" and others", " u. a.").replace(" and ", " und ") : b.au;
+  var keyHtml = (b) => {
+    const k = b[lang()];
+    return `<ul class="key">${k.k.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${k.c ? `<p class="cav"><b>${esc(t("caution"))}</b>${esc(k.c)}</p>` : ""}`;
+  };
+  var bookHtml = (c) => {
+    const b = books.get(c.bk);
+    return b ? `<section class="bk"><h3>${esc(t("takeaways"))}</h3><button class="bkt" data-book="${esc(b.id)}">${icon("book")}<span><b>${esc(b.ti)}</b><small>${esc(author(b))}, ${b.y}</small></span>${icon("next")}</button>${keyHtml(b)}</section>` : "";
+  };
   var relHtml = (c) => {
     const r = (c.rel || []).map(card).filter(Boolean);
     return r.length ? `<section><h3>${esc(t("related"))}</h3><div class="rel">${r.map((x) => `<button data-rel="${esc(x.id)}">${svg(x)}<span>${esc(L(x).t)}</span></button>`).join("")}</div></section>` : "";
   };
-  var hooks = { open: null };
+  var hooks = { open: null, book: null };
   var tryHtml = (c, o) => {
     const y = S.tries[c.id];
     const st = y && y.st !== "open" ? t({ y: "tryY", m: "tryM", n: "tryN" }[y.st] || "tryY") : "";
@@ -1899,7 +1959,7 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     const el2 = h('<div class="feed" tabindex="0"></div>');
     const pages = [], open = /* @__PURE__ */ new Set();
     let cur = -1;
-    const fill = (a, fresh) => {
+    const fill2 = (a, fresh) => {
       const c = card(a.dataset.id);
       if (!c) return;
       const ask2 = o.guess && wants(c);
@@ -1928,7 +1988,7 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
       if (el2.scrollTop !== pos2) el2.scrollTop = pos2;
     };
     const near = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting && e.target.dataset.id && e.target.dataset.on !== lang()) fill(e.target);
+      if (e.isIntersecting && e.target.dataset.id && e.target.dataset.on !== lang()) fill2(e.target);
     }), { root: el2, rootMargin: "150% 0px" });
     const watch = new IntersectionObserver(() => tick(), { root: el2, threshold: [0.25, 0.5, 0.75] });
     const page = (id, node, i = pages.length) => {
@@ -1995,6 +2055,8 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
       if (e.target.closest(".ev")) return evSheet(c);
       const rl = e.target.closest("[data-rel]");
       if (rl) return hooks.open?.(rl.dataset.rel);
+      const bk = e.target.closest("[data-book]");
+      if (bk) return hooks.book?.(bk.dataset.book);
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (b.dataset.a === "fav") favTap(c, () => refresh(id));
@@ -2003,7 +2065,7 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
       if (b.dataset.a === "home") o.home?.();
       if (b.dataset.a === "reveal" || b.dataset.a === "skip") {
         settle(a, c, b.dataset.a === "skip");
-        pages.filter((p) => p.dataset.id === id && p.dataset.on).forEach((p) => fill(p, true));
+        pages.filter((p) => p.dataset.id === id && p.dataset.on).forEach((p) => fill2(p, true));
         o.onReveal?.(id);
       }
       if (b.dataset.a === "try") {
@@ -2021,7 +2083,7 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     };
     const refresh = (id) => {
       const pos2 = el2.scrollTop;
-      pages.filter((p) => p.dataset.id === id && p.dataset.on).forEach((p) => fill(p));
+      pages.filter((p) => p.dataset.id === id && p.dataset.on).forEach((p) => fill2(p));
       el2.scrollTop = pos2;
     };
     el2.api = {
@@ -2044,13 +2106,13 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
       relang() {
         const i = cur;
         pages.forEach((p) => {
-          if (p.dataset.on) fill(p);
+          if (p.dataset.on) fill2(p);
         });
         if (i >= 0 && pages[i] && !open.size) el2.api.go(i);
       },
       redraw() {
         pages.forEach((p) => {
-          if (p.dataset.on) fill(p);
+          if (p.dataset.on) fill2(p);
         });
       },
       tick,
@@ -2809,7 +2871,27 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
 
   // src/js/lists.js
   init_db();
-  var tile = (c, k) => `<button class="tile" data-open="${k}" style="--ac:${color(c)}"><span class="pic">${svg(c)}</span><b>${esc(L(c).t)}</b><small>${esc(topicName(c.topic))}${isFav(c.id) ? icon("favs", "on") : ""}</small></button>`;
+  var tile = (c, k) => `<button class="tile" data-open="${k}" style="--ac:${color(c)}"><span class="pic" data-lz="${esc(c.id)}"></span><b>${esc(L(c).t)}</b><small>${esc(topicName(c.topic))}${isFav(c.id) ? icon("favs", "on") : ""}</small></button>`;
+  var fill = (el2) => {
+    if (el2.dataset.lz == null) return;
+    const ids = el2.dataset.lz.split(" ");
+    delete el2.dataset.lz;
+    el2.innerHTML = ids.map((id) => card(id) ? svg(card(id)) : "").join("");
+  };
+  function lazy(els, scroller, margin) {
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(fill);
+      return null;
+    }
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        io.unobserve(e.target);
+        fill(e.target);
+      }
+    }, { root: scroller, rootMargin: margin });
+    els.forEach((e) => io.observe(e));
+    return io;
+  }
   function reader(ids, i, ctx2, title) {
     const el2 = h(`<div class="reader" tabindex="-1"><header class="top"><button class="ib" data-back aria-label="${esc(t("back"))}">${icon("back")}</button><span class="ttl"></span><span class="cnt"></span><span class="langslot"></span></header></div>`);
     const f2 = feed(ids, { start: i, onPage(k, was, id) {
@@ -2841,6 +2923,45 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     } });
     f2.focus({ preventScroll: true });
   }
+  var hue = (b) => {
+    const c = fromBook(b)[0];
+    return c ? color(c) : "";
+  };
+  var shelfOrder = (a, b) => {
+    const m = (x) => fromBook(x)[0]?.topic === "money" ? 0 : 1;
+    return m(a) - m(b);
+  };
+  function shelves() {
+    const all2 = [...books.values()].filter((b) => fromBook(b).length);
+    if (!all2.length) return "";
+    const spine = (b) => {
+      const cs = bookCards(b), r = cs.filter((c) => S.seen[c.id]).length, name2 = b.s || b.ti, k = [...b.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7);
+      const by = author(b).replace(/ (und|and|u\. a\.).*$/, "").split(" ").at(-1), lines = Math.min(3, Math.ceil(name2.length * 7.9 / (138 + 7 * (k % 5) - by.length * 6)));
+      return `<button class="spine" style="--ac:${hue(b)};--h:${k % 5};--w:${25 + 16 * lines}px;--r:${Math.round(r / cs.length * 100)}%" data-book="${esc(b.id)}" aria-label="${esc(t("bookA")(b.ti, author(b), cs.length, r))}"><b>${esc(name2)}</b><small>${esc(by)}</small></button>`;
+    };
+    return `<h2>${esc(t("shelf"))}</h2><p class="shd">${esc(t("shelfD")(all2.length))}</p>${[1, 2, 3].map((l) => {
+      const bs = all2.filter((b) => b.lv === l).sort(shelfOrder);
+      return bs.length ? `<div class="shl">${plates(l)}<span>${esc(t("lv")[l])}</span></div><div class="shelf">${bs.map(spine).join("")}</div>` : "";
+    }).join("")}`;
+  }
+  function bookSheet(id, ctx2) {
+    const b = books.get(id);
+    if (!b) return;
+    const cs = bookCards(b), ids = cs.map((c) => c.id);
+    const body = () => `<div class="bookp" style="--ac:${hue(b)}"><p class="bya">${esc(author(b))}, ${b.y}${b.dt && lang() === "de" && b.dt !== b.ti ? `<br><small>${esc(t("edition")(b.dt))}</small>` : ""}</p><h3>${esc(t("takeaways"))}</h3>${keyHtml(b)}<h3>${esc(t("bookCards"))}</h3><div class="grid">${cs.map(tile).join("")}</div></div>`, pics = () => $$("[data-lz]", el2).forEach(fill);
+    const el2 = sheet(b.ti, body(), { relang() {
+      $(".body", el2).innerHTML = body();
+      pics();
+      $("[data-x]", el2).setAttribute("aria-label", t("close"));
+    } });
+    pics();
+    el2.addEventListener("click", async (e) => {
+      const k = e.target.closest("[data-open]")?.dataset.open;
+      if (k == null) return;
+      await back();
+      reader(ids, +k, ctx2);
+    });
+  }
   var X2 = { q: "", topics: [], levels: [], unread: false, col: null, jump: null };
   function table() {
     const n = {};
@@ -2858,8 +2979,9 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     const root = h('<div class="view scroll"><div class="searchbar"><label>' + icon("explore") + '<input id="q" type="search" enterkeyhint="search" autocomplete="off"></label></div><div class="chips row1"></div><div class="res"></div></div>');
     const inp = $("input", root);
     inp.value = X2.q;
-    let ids = [], clips = [];
+    let ids = [], clips = [], io = [];
     const draw = () => {
+      io.forEach((o) => o?.disconnect());
       inp.placeholder = t("search");
       inp.setAttribute("aria-label", t("search"));
       $(".chips", root).innerHTML = `<button class="chip" aria-pressed="${X2.unread}" data-un>${esc(t("unread"))}</button>` + [1, 2, 3].map((n) => `<button class="chip" aria-pressed="${X2.levels.includes(n)}" data-lv="${n}">${plates(n)}${esc(t("lv")[n])}</button>`).join("") + Object.keys(TOPICS).map((k) => `<button class="chip" style="--ac:${TOPICS[k].c}" aria-pressed="${X2.topics.includes(k)}" data-topic="${k}">${esc(topicName(k))}</button>`).join("");
@@ -2872,8 +2994,10 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       const parts = !X2.q.trim() && !col && (X2.topics.length || X2.levels.length) ? [1, 2, 3].map((l) => [l, list.filter((c) => lvOf(c) === l)]).filter((x) => x[1].length) : null;
       if (parts) list = parts.flatMap((x) => x[1]);
       ids = list.map((c) => c.id);
-      const plain = !X2.q.trim() && !X2.topics.length && !X2.levels.length && !X2.unread && !col, hits = X2.q.trim() ? clips.filter((c) => matchText(X2.q, c.title + " " + c.text)) : [];
-      $(".res", root).innerHTML = (plain && collections().length ? `<h2>${esc(t("collections"))}</h2><div class="cols">${collections().map((c) => `<button class="colc" data-col="${esc(c.id)}"><span class="fan">${c.cards.slice(0, 3).map((id) => svg(card(id))).join("")}</span><b>${esc(c.title[lang()])}</b><small>${esc(c.about[lang()])}</small></button>`).join("")}</div>` : "") + (plain ? `<h2>${esc(t("table"))}</h2>${table()}` : "") + (col ? `<div class="colhead"><button class="ib" data-col="" aria-label="${esc(t("back"))}">${icon("back")}</button><div><h2>${esc(col.title[lang()])}</h2><p>${esc(col.about[lang()])}</p></div></div>` : parts && ids.length ? "" : `<h2>${plain ? esc(t("cards")) : esc(t("results")(ids.length))}</h2>`) + (hits.length ? `<div class="list">${hits.map((c) => `<button class="line" data-clip="${esc(c.id)}">${icon("clips")}<span>${esc(c.title || c.text.slice(0, 70))}</span></button>`).join("")}</div>` : "") + (parts && ids.length ? parts.map(([l, cs]) => `<div class="lvh"><h2>${plates(l)}${esc(t("lv")[l])}<small>${esc(t("results")(cs.length))}</small></h2><p>${esc(t("lvD")[l])}</p></div><div class="grid">${cs.map((c) => tile(c, ids.indexOf(c.id))).join("")}</div>`).join("") : ids.length ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).join("")}</div>` : hits.length ? "" : `<p class="empty">${esc(t("nothing"))}</p>`);
+      const plain = !X2.q.trim() && !X2.topics.length && !X2.levels.length && !X2.unread && !col, hits = X2.q.trim() ? clips.filter((c) => matchText(X2.q, c.title + " " + c.text)) : [], bh = X2.q.trim() ? [...books.values()].filter((b) => matchText(X2.q, bookName(b))).slice(0, 6) : [];
+      $(".res", root).innerHTML = (plain && collections().length ? `<h2>${esc(t("collections"))}</h2><div class="cols">${collections().map((c) => `<button class="colc" data-col="${esc(c.id)}"><span class="fan" data-lz="${esc(c.cards.slice(0, 3).join(" "))}"></span><b>${esc(c.title[lang()])}</b><small>${esc(c.about[lang()])}</small></button>`).join("")}</div>` : "") + (plain ? shelves() + `<h2>${esc(t("table"))}</h2>${table()}` : "") + (bh.length ? `<h2>${esc(t("books"))}</h2><div class="list">${bh.map((b) => `<button class="line" data-book="${esc(b.id)}">${icon("book")}<span>${esc(b.ti)}<small>${esc(author(b))}, ${b.y}</small></span></button>`).join("")}</div>` : "") + (col ? `<div class="colhead"><button class="ib" data-col="" aria-label="${esc(t("back"))}">${icon("back")}</button><div><h2>${esc(col.title[lang()])}</h2><p>${esc(col.about[lang()])}</p></div></div>` : parts && ids.length ? "" : `<h2>${plain ? esc(t("cards")) : esc(t("results")(ids.length))}</h2>`) + (hits.length ? `<div class="list">${hits.map((c) => `<button class="line" data-clip="${esc(c.id)}">${icon("clips")}<span>${esc(c.title || c.text.slice(0, 70))}</span></button>`).join("")}</div>` : "") + (parts && ids.length ? parts.map(([l, cs]) => `<div class="lvh"><h2>${plates(l)}${esc(t("lv")[l])}<small>${esc(t("results")(cs.length))}</small></h2><p>${esc(t("lvD")[l])}</p></div><div class="grid">${cs.map((c) => tile(c, ids.indexOf(c.id))).join("")}</div>`).join("") : ids.length ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).join("")}</div>` : hits.length || bh.length ? "" : `<p class="empty">${esc(t("nothing"))}</p>`);
+      const cols = $(".cols", root);
+      io = [lazy($$(".pic[data-lz]", root), root, "900px 0px"), cols && lazy($$(".fan[data-lz]", cols), cols, "0px 500px")];
     };
     const redraw = () => {
       const s = $(".chips", root).scrollLeft;
@@ -2894,7 +3018,8 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     root.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.topic) {
+      if (b.dataset.book) bookSheet(b.dataset.book, ctx2);
+      else if (b.dataset.topic) {
         const k = b.dataset.topic;
         X2.topics = X2.topics.includes(k) ? X2.topics.filter((x) => x !== k) : [...X2.topics, k];
         redraw();
@@ -2947,8 +3072,9 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
   var tab = "cards";
   function favsView(ctx2) {
     const root = h('<div class="view scroll favs"></div>');
-    let ids = [];
+    let ids = [], io = null;
     const draw = () => {
+      io?.disconnect();
       if (F2 && !S.folders.some((f2) => f2.id === F2)) F2 = null;
       ids = favList(F2);
       const all2 = favList(), fo = S.folders.find((f2) => f2.id === F2);
@@ -2964,6 +3090,7 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
 ${ids.length ? `<div class="btns three"><button class="btn pri" data-quiz>${icon("quiz")}${esc(t("quiz"))}</button><button class="btn" data-exp>${icon("share")}${esc(t("exportT"))}</button></div>
 <div class="seg" role="tablist"><button role="tab" aria-selected="${tab === "cards"}" data-tab="cards">${esc(t("cards"))}</button><button role="tab" aria-selected="${tab === "sum"}" data-tab="sum">${esc(t("summary"))}</button></div>
 ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).join("")}</div>` : `<div class="sum"><div class="sumtop"><p class="note">${esc(t("sumIntro")(ids.length, Math.max(1, Math.round(ids.length * 0.13))))}</p><button class="chip" data-copy>${icon("copy")}${esc(t("copy"))}</button></div>${Object.keys(TOPICS).filter((k) => grp[k]).map((k) => `<section style="--ac:${TOPICS[k].c}"><h3>${esc(topicName(k))}</h3>${grp[k].map((c) => `<button class="gist" data-open="${ids.indexOf(c.id)}">${esc(L(c).g || L(c).t)}</button>`).join("")}</section>`).join("")}</div>`}` : `<p class="empty">${esc(t("folderEmpty"))}</p>`}`;
+      io = lazy($$(".pic[data-lz]", root), root, "900px 0px");
     };
     root.addEventListener("click", async (e) => {
       const b = e.target.closest("button");
@@ -3203,7 +3330,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
 <section><h2>${esc(t("guessT"))}</h2><p class="note">${esc(t("guessD"))}</p>${pick2("guess", [[1, t("on")], [0, t("off")]])}</section>
 <section><h2>${esc(t("textSize"))}</h2>${pick2("text", [[0.92, t("small")], [1, t("normal")], [1.14, t("large")]])}</section>
 <section><h2>${esc(t("backup"))}</h2><p class="note">${esc(t("backupD"))} ${esc(S.meta.backup ? t("lastBackup")(new Date(S.meta.backup).toLocaleDateString(lang() === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" })) : t("noBackup"))}.</p><div class="btns two"><button class="btn" data-exp>${esc(t("doExport"))}</button><button class="btn" data-imp>${esc(t("doImport"))}</button></div>${persisted === false && !PREVIEW ? `<p class="note">${esc(t("storageNo"))}</p>` : ""}${memoryOnly ? `<p class="note warn">${esc(t("memOnly"))}</p>` : ""}</section>
-<section><h2>${esc(t("packs"))}</h2>${[...packs.values()].map((p) => `<div class="packrow"><div><b>${esc(p.title[lang()])}</b><small>${esc(t("packCards")(p.cards.length))}${p.src === "import" ? ", " + esc(t("packIn")) : ""}</small></div>${p.src === "import" ? `<button class="chip" data-rm="${esc(p.id)}">${esc(t("packRemove"))}</button>` : ""}</div>`).join("")}<button class="btn" data-imp>${icon("plus")}${esc(t("importPack"))}</button></section>
+<section><h2>${esc(t("packs"))}</h2>${ordered().map((p) => `<div class="packrow"><div><b>${esc(p.title[lang()])}</b><small>${esc(t("packCards")(p.cards.length))}${p.src === "import" ? ", " + esc(t("packIn")) : ""}</small></div>${p.src === "import" ? `<button class="chip" data-rm="${esc(p.id)}">${esc(t("packRemove"))}</button>` : ""}</div>`).join("")}<button class="btn" data-imp>${icon("plus")}${esc(t("importPack"))}</button></section>
 <section><h2>${esc(t("reminder"))}</h2><p class="note">${esc(t("reminderD"))}</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${calUrl()}">${icon("link")}${esc(t("reminderAdd"))}</a></section>
 <section><h2>${esc(t("app"))}</h2>${ctx2.canInstall() ? `<button class="btn pri" data-inst>${esc(t("installApp"))}</button>` : ""}<p class="note">${esc(t("version"))} ${esc(APP_VERSION)}. ${esc(PREVIEW ? t("offlinePrev") : navigator.serviceWorker?.controller ? t("offlineYes") : t("offlineNo"))}.</p>${S.miss ? `<p class="note warn">${esc(t("missing")(S.miss.join(", ")))}</p>` : ""}<p class="note">${esc(t("rights"))}</p></section></div>`;
       st.scrollTop = top;
@@ -3322,6 +3449,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     }
   };
   hooks.open = (id) => reader([id], 0, ctx);
+  hooks.book = (id) => bookSheet(id, ctx);
   function langBtn() {
     const b = h(`<button class="lang" aria-label="English, Deutsch"><i>EN</i><i>DE</i></button>`);
     b.onclick = () => setLang(lang() === "en" ? "de" : "en");
