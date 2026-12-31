@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.6.0-565dd68e">
+<meta name="build" content="1.6.1-f0d6ccca">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -324,7 +324,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       shelfD: (n) => `${n} books behind the cards. A spine fills up as you read its cards.`,
       books: "Books",
       bookCards: "Cards on this book",
-      bookA: (a, b, n, r) => `${a}, ${b}. ${n === 1 ? "1 card" : `${n} cards`}, ${r} read`,
+      bookA: (a, b, n, r) => `${a}, ${b.replace(/\.$/, "")}. ${n === 1 ? "1 card" : `${n} cards`}, ${r} read`,
       edition: (d) => `German edition: ${d}`,
       basics: "The basics",
       behind: "Behind it",
@@ -554,7 +554,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       shelfD: (n) => `${n} Bücher hinter den Karten. Ein Rücken füllt sich, während Du die Karten dazu liest.`,
       books: "Bücher",
       bookCards: "Karten zu diesem Buch",
-      bookA: (a, b, n, r) => `${a}, ${b}. ${n === 1 ? "1 Karte" : `${n} Karten`}, ${r} gelesen`,
+      bookA: (a, b, n, r) => `${a}, ${b.replace(/\.$/, "")}. ${n === 1 ? "1 Karte" : `${n} Karten`}, ${r} gelesen`,
       edition: (d) => `Deutsche Ausgabe: ${d}`,
       basics: "Grundlagen",
       behind: "Dahinter",
@@ -801,7 +801,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.6.0";
+  var APP_VERSION = "1.6.1";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1 },
@@ -1056,6 +1056,8 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   var allCards = () => [...cards.values()];
   var fromBook = (b) => allCards().filter((c) => c.bk === b.id);
   var bookCards = (b) => [...fromBook(b), ...b.more.map((id) => cards.get(id)).filter(Boolean)];
+  var author = (b) => lang() === "de" ? b.au.replace(" and others", " u. a.").replace(" and ", " und ") : b.au;
+  var booksOf = (ids) => [...new Set(ids.map((id) => card(id)?.bk).filter(Boolean))].map((id) => books.get(id)).filter(Boolean);
   var bookName = (b) => [b.ti, b.dt, b.au].filter(Boolean).join(" ");
   var collections = () => ordered().flatMap((p) => p.collections.map((k) => ({ ...k, cards: k.cards.filter((id) => cards.has(id)) }))).filter((k) => k.cards.length);
   var fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
@@ -1710,6 +1712,21 @@ ${c.src.map((q) => `[${q[0]}${q[1] ? " " + q[1] : ""}]`).join("\n")}
 `;
       }
     }
+    const bs = booksOf(ids);
+    if (bs.length) {
+      s += `
+${t("takeaways")}
+${"-".repeat(t("takeaways").length)}
+`;
+      for (const b of bs) {
+        const k = b[lang()];
+        s += `
+${b.ti} (${author(b)}, ${b.y})
+${k.k.map((x) => "• " + x).join("\n")}
+${k.c ? `${t("caution")}: ${k.c}
+` : ""}`;
+      }
+    }
     return s;
   };
   var summaryText = (ids) => byTopic(ids).map(([k, cs]) => `${topicName(k)}
@@ -1771,6 +1788,21 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
         }
         for (const s of c.src) doc.text(s[0] + (s[1] ? " " + s[1] : ""), { z: 7.5, c: 0.4, gap: 1 });
         doc.space(8);
+      }
+      const bs = booksOf(ids);
+      if (bs.length) {
+        doc.need(150);
+        doc.space(16);
+        doc.text(t("takeaways"), { b: 1, z: 15, gap: 6 });
+        for (const b of bs) {
+          const k = b[lang()];
+          doc.need(90);
+          doc.text(b.ti, { b: 1, z: 11, gap: 1 });
+          doc.text(`${author(b)}, ${b.y}`, { z: 8.5, c: 0.4, gap: 3 });
+          for (const x of k.k) doc.text(x, { z: 10, bullet: 1, gap: 2 });
+          if (k.c) doc.text(`${t("caution")}: ${k.c}`, { z: 9, c: 0.35, gap: 0 });
+          doc.space(11);
+        }
       }
       return doc.blob();
     } catch (e) {
@@ -1936,7 +1968,6 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
 <div class="src">${src}</div>
 <div class="acts"><button data-a="fav" aria-pressed="${isFav(c.id)}">${icon("favs")}<span>${esc(isFav(c.id) ? t("saved") : t("save"))}</span></button>${isFav(c.id) ? `<button data-a="folder">${icon("folder")}<span>${esc(t("folder"))}</span></button>` : ""}<button data-a="share">${icon("share")}<span>${esc(t("share"))}</span></button>${home ? `<button data-a="home" class="end">${icon("top")}<span>${esc(t("home"))}</span></button>` : ""}</div>`;
   }
-  var author = (b) => lang() === "de" ? b.au.replace(" and others", " u. a.").replace(" and ", " und ") : b.au;
   var keyHtml = (b) => {
     const k = b[lang()];
     return `<ul class="key">${k.k.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${k.c ? `<p class="cav"><b>${esc(t("caution"))}</b>${esc(k.c)}</p>` : ""}`;
