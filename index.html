@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.6.1-f0d6ccca">
+<meta name="build" content="1.6.2-8c0c408d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -161,7 +161,7 @@ html[lang=en] .lang i:first-child,html[lang=de] .lang i:last-child{background:va
 .opt[aria-checked=true]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 13%,var(--bg))}.opt.yes{border-color:#a1d58f;background:color-mix(in srgb,#a1d58f 17%,var(--bg))}.opt.no{border-color:var(--bad)}.opt.dim{opacity:.5}
 .ans{font:600 calc(27px*var(--fs))/1.12 var(--cond);color:var(--ac);text-wrap:balance}.verdict{font:600 22px/1.1 var(--cond);margin-top:18px}.verdict.yes{color:#a1d58f}.verdict.no{color:var(--bad)}.gistline{color:var(--ink2);margin-top:10px}
 .qpic{flex:1 1 auto;min-height:150px;max-height:270px;margin-top:12px}.qpic .sk{width:100%;height:100%;overflow:visible}
-.q>.btns.two{position:sticky;bottom:0;margin-top:auto;padding:16px 0 10px;background:linear-gradient(transparent,var(--bg) 28%)}
+.quiz .stage{padding-bottom:0}.q>.btns.two{position:sticky;bottom:0;margin-top:auto;padding:16px 0 10px;background:linear-gradient(transparent,var(--bg) 28%)}
 .nolabel :is(text,.sol){display:none}.foot{margin-top:auto;padding-top:18px}
 .score{font:600 calc(64px*var(--fs))/1 var(--cond);color:var(--brass);margin-top:22px}.qres{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.3}.qres.yes .ic{color:#a1d58f}.qres.no .ic{color:var(--bad)}
 .set section{padding:6px 0 20px;border-bottom:1px solid var(--line)}.set section:last-child{border:0}.set h2{font-size:23px;margin-top:14px}.set h3{margin-top:14px;color:var(--ink2);font-size:16px}.set section>.btn{margin-top:14px}.packrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.packrow small{display:block;color:var(--ink3);font-size:14.5px}.packrow b{font-weight:500}.warn{color:var(--bad)}
@@ -365,7 +365,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       gLate: "Too late.",
       gEarly: "Too early.",
       guessT: "Estimate first",
-      guessD: "Some new cards ask you for a number before they reveal it. Guessing first makes the answer stick better.",
+      guessD: "At most every third card asks you for a number before it reveals it. Guessing first makes the answer stick better.",
       on: "On",
       off: "Off",
       streak1: "1 day",
@@ -595,7 +595,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       gLate: "Zu spät.",
       gEarly: "Zu früh.",
       guessT: "Erst schätzen, dann lesen",
-      guessD: "Manche neue Karten fragen erst nach einer Zahl und zeigen sie dann. Wer vorher schätzt, merkt sich die Antwort besser.",
+      guessD: "Höchstens jede dritte Karte fragt erst nach einer Zahl und zeigt sie dann. Wer vorher schätzt, merkt sich die Antwort besser.",
       on: "An",
       off: "Aus",
       streak1: "1 Tag",
@@ -801,7 +801,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.6.1";
+  var APP_VERSION = "1.6.2";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1 },
@@ -1928,6 +1928,7 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     const de = li(), b = BIG.find((b2) => x >= b2[0]), v = b ? x / b[0] : x, n = v.toLocaleString(de ? "de-DE" : "en-GB", { useGrouping: !e.year, maximumFractionDigits: v >= 100 ? 0 : v >= 10 ? 1 : v >= 1 ? 2 : 3 });
     return `${e.pre[de]}${e.lo < 0 && x > 0 ? "+" : ""}${n.replace("-", "−")}${b ? " " + (de && v === 1 ? b[2].replace(/en$/, "").replace(/ard$/, "arde") : b[1 + de]) : ""}${e.u[de].replace(/^ /, " ")}`;
   }
+  var APART = 2;
   var wants = (c) => !!c.est && !!S.settings.guess && !S.guess[c.id] && !S.seen[c.id];
   var askHtml = (c, q, svg2) => {
     const e = c.est;
@@ -1993,7 +1994,7 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     const fill2 = (a, fresh) => {
       const c = card(a.dataset.id);
       if (!c) return;
-      const ask2 = o.guess && wants(c);
+      const ask2 = !!a.dataset.ask && wants(c);
       a.classList.toggle("asking", !!ask2);
       a.innerHTML = ask2 ? askHtml(c, L(c).e, svg(c)) + `<div class="acts"><button data-a="home" class="end">${icon("top")}<span>${esc(t("home"))}</span></button></div>` : cardHtml(c, open.has(c.id), !!o.home, fresh === true);
       a.dataset.on = lang();
@@ -2025,8 +2026,10 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     const page = (id, node, i = pages.length) => {
       const a = h('<article class="card"></article>');
       if (id) {
+        const c = card(id);
+        if (o.guess && wants(c) && !pages.filter((p) => p.dataset.id).slice(-APART).some((p) => p.dataset.ask)) a.dataset.ask = "1";
         a.dataset.id = id;
-        a.style.setProperty("--ac", color(card(id)));
+        a.style.setProperty("--ac", color(c));
       } else {
         a.append(node);
         a.classList.add("plain");
