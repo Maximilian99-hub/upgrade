@@ -1,5 +1,5 @@
 // Service Worker: App-Dateien liegen vollständig auf dem Gerät. Nutzerdaten (IndexedDB) fasst er bei Updates nie an.
-const V = '1.9.0-5f719c53', CACHE = 'upgrade-' + V, FILES = ["./","badge.png","cards-01.json","cards-02.json","cards-03.json","cards-04.json","cards-05.json","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"], SUMS = {"cards-01.json":"be4e8a7f89cca67c","cards-02.json":"ac1cb52687dab165","cards-03.json":"19eed2fd671e0bf9","cards-04.json":"3cccb28b5c5ca437","cards-05.json":"9644b0af979760da"};
+const V = '1.10.0-53efe5ff', CACHE = 'upgrade-' + V, FILES = ["./","badge.png","cards-01.json","cards-02.json","cards-03.json","cards-04.json","cards-05.json","cards-06.json","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"], SUMS = {"cards-01.json":"be4e8a7f89cca67c","cards-02.json":"ac1cb52687dab165","cards-03.json":"19eed2fd671e0bf9","cards-04.json":"3cccb28b5c5ca437","cards-05.json":"9644b0af979760da","cards-06.json":"15cb0e689430a3f1"};
 // Übernimmt eine neue Fassung nur, wenn alle Dateien zusammenpassen. Sonst bleibt die alte unverändert aktiv und die App nennt die fehlende Datei.
 const sum = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
 async function grab(c, f) {

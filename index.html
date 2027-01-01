@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.9.0-5f719c53">
+<meta name="build" content="1.10.0-53efe5ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -581,11 +581,11 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       rm1d: "It contains the address of this phone for notifications. Treat it like a password.",
       rm1b: "Copy code",
       rm2: "Store it on GitHub",
-      rm2d: "Under Name type <kbd>ERINNERUNG</kbd>, under Secret paste the code. Then tap “Add secret”.",
+      rm2d: "Type <kbd>ERINNERUNG</kbd> in the field “Name”, all in capitals. Press and hold the large field “Secret” and choose “Paste”. Then tap the green button “Add secret”.",
       rm2e: "Tap the pencil next to <kbd>ERINNERUNG</kbd>, paste the new code and save it. If the entry is missing, create it with “New repository secret”.",
       rm2b: "Open GitHub",
       rm3: "Test it",
-      rm3d: "Tap “Run workflow” there and confirm with the green button. The notification arrives after about a minute.",
+      rm3d: "Tap “Run workflow” there, then the green button “Run workflow” in the small window. Stay in the browser. The notification arrives after about a minute, but not while the app is open.",
       rm3b: "Open the test page",
       calD: "Or as an entry in your calendar",
       pdfTitle: (n) => `upgrade: ${n}`,
@@ -859,11 +859,11 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       rm1d: "Er enthält die Adresse dieses Handys für Mitteilungen. Behandle ihn wie ein Passwort.",
       rm1b: "Code kopieren",
       rm2: "Auf GitHub hinterlegen",
-      rm2d: "Bei Name <kbd>ERINNERUNG</kbd> eintippen, bei Secret den Code einfügen. Dann auf „Add secret“.",
+      rm2d: "Schreib <kbd>ERINNERUNG</kbd> in das Feld „Name“, alles groß. Tippe lange in das große Feld „Secret“ und wähle „Einfügen“. Dann auf den grünen Knopf „Add secret“.",
       rm2e: "Tippe auf den Stift neben <kbd>ERINNERUNG</kbd>, füge den neuen Code ein und speichere. Fehlt der Eintrag, lege ihn mit „New repository secret“ an.",
       rm2b: "GitHub öffnen",
       rm3: "Testen",
-      rm3d: "Tippe dort auf „Run workflow“ und bestätige mit dem grünen Knopf. Die Mitteilung kommt nach etwa einer Minute.",
+      rm3d: "Tippe dort auf „Run workflow“, dann im kleinen Fenster auf den grünen Knopf „Run workflow“. Bleib im Browser. Die Mitteilung kommt nach etwa einer Minute, bei geöffneter App aber nicht.",
       rm3b: "Testseite öffnen",
       calD: "Oder als Eintrag im Kalender",
       pdfTitle: (n) => `upgrade: ${n}`,
@@ -909,7 +909,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.9.0";
+  var APP_VERSION = "1.10.0";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1, week: 1 },
@@ -1145,7 +1145,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     rebuild();
   }
   async function loadPacks() {
-    const list = JSON.parse("[\"cards-01.json\",\"cards-02.json\",\"cards-03.json\",\"cards-04.json\",\"cards-05.json\"]");
+    const list = JSON.parse("[\"cards-01.json\",\"cards-02.json\",\"cards-03.json\",\"cards-04.json\",\"cards-05.json\",\"cards-06.json\"]");
     if (PREVIEW) for (const el2 of document.querySelectorAll("script[data-pack]")) {
       try {
         addPack(JSON.parse(el2.textContent), "app");
