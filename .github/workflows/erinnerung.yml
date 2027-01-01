@@ -1,0 +1,42 @@
+# Weckt einmal am Abend die App „upgrade“ auf dem Handy. Ohne das Secret ERINNERUNG passiert nichts.
+# Der Code stammt aus der App (Einstellungen, Mitteilung um 21 Uhr) und enthält Adresse, Schlüssel, Zeitzone und Uhrzeit.
+name: Erinnerung
+on:
+  schedule:
+    # Stündlich in den Zeiten, in denen es in Australien, Asien oder Europa 21 Uhr wird. Nur ein Lauf am Tag sendet.
+    - cron: '47 7-14,18-20 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: erinnerung
+jobs:
+  wecken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Signal senden
+        env:
+          ERINNERUNG: ${{ secrets.ERINNERUNG }}
+        run: |
+          cat > wecken.mjs <<'ENDE'
+          // Weckt die App „upgrade“ auf dem Handy. Gesendet wird ein leeres Signal, Text und Entscheidung entstehen auf dem Gerät.
+          import { createPrivateKey, sign } from 'node:crypto';
+          const roh = (process.env.ERINNERUNG || '').trim(), sofort = process.env.GITHUB_EVENT_NAME !== 'schedule';
+          if (!roh) { console.log('Noch kein Code hinterlegt. In der App unter Einstellungen, Mitteilung um 21 Uhr, einrichten.'); process.exit(sofort ? 1 : 0); }
+          const b64 = x => Buffer.from(x).toString('base64url');
+          let c; try { c = JSON.parse(Buffer.from(roh.replace(/^upgrade\./, ''), 'base64url').toString('utf8')); if (!/^https:\/\//.test(c.u) || !c.d) throw 0; } catch { console.log('::error::Der hinterlegte Code ist unvollständig. Bitte in der App neu kopieren.'); process.exit(1); }
+          // Uhrzeit auf dem Handy in Minuten seit Mitternacht
+          const uhr = () => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: c.z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':').map(Number); return h * 60 + m; };
+          if (!sofort) {
+            const ziel = c.h * 60, jetzt = uhr(); if (jetzt < ziel - 25 || jetzt >= ziel + 35) { console.log('Gerade nicht dran.'); process.exit(0); }
+            if (jetzt < ziel) { console.log(`Noch ${ziel - jetzt} Minuten.`); await new Promise(r => setTimeout(r, (ziel - jetzt) * 60000)); }
+          }
+          const kopf = b64(JSON.stringify({ typ: 'JWT', alg: 'ES256' })), inhalt = b64(JSON.stringify({ aud: new URL(c.u).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: `https://github.com/${process.env.GITHUB_REPOSITORY || 'upgrade'}` }));
+          const key = createPrivateKey({ key: { kty: 'EC', crv: 'P-256', x: c.x, y: c.y, d: c.d }, format: 'jwk' }), sig = b64(sign('sha256', Buffer.from(`${kopf}.${inhalt}`), { key, dsaEncoding: 'ieee-p1363' }));
+          const pub = b64(Buffer.concat([Buffer.from([4]), Buffer.from(c.x, 'base64url'), Buffer.from(c.y, 'base64url')]));
+          const r = await fetch(c.u, { method: 'POST', headers: { Authorization: `vapid t=${kopf}.${inhalt}.${sig}, k=${pub}`, TTL: '7200', Urgency: 'high', Topic: 'upgrade', 'Content-Length': '0' } });
+          if (r.ok) console.log('Signal gesendet.');
+          else if (r.status === 404 || r.status === 410) console.log('::warning::Das Handy ist für Mitteilungen abgemeldet. Zum Einschalten in der App neu einrichten.');
+          else { console.log(`::error::Der Mitteilungsdienst antwortet mit ${r.status}.`); process.exit(1); }
+          ENDE
+          node wecken.mjs
