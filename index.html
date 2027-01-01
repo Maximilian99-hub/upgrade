@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.8.2-b015dd45">
+<meta name="build" content="1.9.0-5f719c53">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -174,6 +174,9 @@ html[lang=en] .lang i:first-child,html[lang=de] .lang i:last-child{background:va
 .nolabel :is(text,.sol,.cl){display:none}.foot{margin-top:auto;padding-top:18px}
 .score{font:600 calc(64px*var(--fs))/1 var(--cond);color:var(--brass);margin-top:22px}.qres{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.3}.qres.yes .ic{color:#a1d58f}.qres.no .ic{color:var(--bad)}
 .set section{padding:6px 0 20px;border-bottom:1px solid var(--line)}.set section:last-child{border:0}.set h2{font-size:23px;margin-top:14px}.set h3{margin-top:14px;color:var(--ink2);font-size:16px}.set section>.btn{margin-top:14px}.packrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.packrow small{display:block;color:var(--ink3);font-size:14.5px}.packrow b{font-weight:500}.warn{color:var(--bad)}
+.set .note.warn{color:var(--brass)}.set .cal{display:block;width:fit-content;margin-top:10px;color:var(--ink2);font-size:calc(15px*var(--fs))}.set .btns+.btn{margin-top:10px}
+.steps{list-style:none;counter-reset:n;margin:10px 0 0;padding:0}.steps li{counter-increment:n;position:relative;padding:14px 0 16px 40px;border-top:1px solid var(--line)}.steps li::before{content:counter(n);position:absolute;left:0;top:13px;width:26px;height:26px;border:1.4px solid var(--brass);border-radius:50%;color:var(--brass);font:600 16px/24px var(--cond);text-align:center}
+.steps b{font:600 calc(20px*var(--fs))/1.2 var(--cond)}.steps p{margin:4px 0 10px;color:var(--ink2);font-size:calc(16px*var(--fs));line-height:1.42}.steps kbd{font:600 calc(17px*var(--fs))/1 var(--cond);letter-spacing:.06em;color:var(--brass);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 6px;user-select:all}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(var(--bot) + 58px);z-index:30;margin:0 auto;max-width:520px;background:var(--ink);color:#0c1d20;border-radius:9px;padding:0 16px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:14px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .16s,transform .16s;font-size:16px;line-height:1.3}
 #toast span{padding:10px 0}#toast.on{opacity:1;transform:none;pointer-events:auto}#toast button{font:600 17px/1 var(--cond);color:#7a5200;height:48px;padding:0 4px;white-space:nowrap}
 
@@ -550,9 +553,41 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       new: "New",
       memOnly: "This browser does not allow storage. Your changes are lost when you close the page.",
       rights: "Typeface Barlow by Jeremy Tribby, SIL Open Font License.",
-      reminder: "Evening reminder",
-      reminderD: "Opens your calendar with a daily entry that you can adjust.",
-      reminderAdd: "Add to calendar",
+      reminder: "Notification at 9 pm",
+      rmD: "Asks once every evening whether you fancy an upgrade. Setting it up takes about two minutes.",
+      rmSet: "Set up",
+      rmSteps: "Show the steps",
+      rmRenew: "Renew the code",
+      rmTest: "Show a sample",
+      rmOff: "Turn off",
+      rmIsOff: "Notification turned off.",
+      rmFlow: "Open GitHub",
+      rmFix: "Adjust",
+      rmNew: "New: a notification at 9 pm.",
+      rmToday: (h2) => `today at ${h2}`,
+      rmYest: (h2) => `yesterday at ${h2}`,
+      rmOn: (d) => `On. Last one: ${d}.`,
+      rmWait: "Almost there. The first notification has not arrived yet.",
+      rmNone: "This browser does not support notifications.",
+      rmDenied: "Notifications are blocked for this app. Allow them in Android under app info, Notifications.",
+      rmGone: "The connection for notifications has been lost. Please set it up again.",
+      rmNet: "That did not work. The app needs the internet for a moment.",
+      rmZone: (h2) => `Your phone is in another time zone now. The notification would arrive at ${h2}. Store the code again.`,
+      rmZoneS: "Other time zone: the notification needs a new code.",
+      rmLate: "Nothing has arrived for days. GitHub pauses schedules after 60 days without a change. Open the page and tap “Enable workflow”.",
+      rmTitle: "Set up the notification",
+      rmWhy: "An app without a server cannot wake itself up at 9 pm. A schedule in your GitHub account does it. It only sends an empty signal, your data stays on the phone.",
+      rm1: "Copy the code",
+      rm1d: "It contains the address of this phone for notifications. Treat it like a password.",
+      rm1b: "Copy code",
+      rm2: "Store it on GitHub",
+      rm2d: "Under Name type <kbd>ERINNERUNG</kbd>, under Secret paste the code. Then tap “Add secret”.",
+      rm2e: "Tap the pencil next to <kbd>ERINNERUNG</kbd>, paste the new code and save it. If the entry is missing, create it with “New repository secret”.",
+      rm2b: "Open GitHub",
+      rm3: "Test it",
+      rm3d: "Tap “Run workflow” there and confirm with the green button. The notification arrives after about a minute.",
+      rm3b: "Open the test page",
+      calD: "Or as an entry in your calendar",
       pdfTitle: (n) => `upgrade: ${n}`,
       minShort: "min",
       moreOptions: "More options",
@@ -796,9 +831,41 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       new: "Neu",
       memOnly: "Dieser Browser erlaubt keinen Speicher. Deine Änderungen gehen beim Schließen verloren.",
       rights: "Schrift Barlow von Jeremy Tribby, SIL Open Font License.",
-      reminder: "Erinnerung am Abend",
-      reminderD: "Öffnet Deinen Kalender mit einem täglichen Eintrag, den Du anpassen kannst.",
-      reminderAdd: "In den Kalender",
+      reminder: "Mitteilung um 21 Uhr",
+      rmD: "Fragt einmal am Abend, ob Du ein Upgrade möchtest. Das Einrichten dauert etwa zwei Minuten.",
+      rmSet: "Einrichten",
+      rmSteps: "Schritte zeigen",
+      rmRenew: "Code erneuern",
+      rmTest: "Probe zeigen",
+      rmOff: "Ausschalten",
+      rmIsOff: "Mitteilung ausgeschaltet.",
+      rmFlow: "GitHub öffnen",
+      rmFix: "Anpassen",
+      rmNew: "Neu: eine Mitteilung um 21 Uhr.",
+      rmToday: (h2) => `heute um ${h2}`,
+      rmYest: (h2) => `gestern um ${h2}`,
+      rmOn: (d) => `An. Zuletzt ${d}.`,
+      rmWait: "Fast fertig. Die erste Mitteilung ist noch nicht angekommen.",
+      rmNone: "Dieser Browser kann keine Mitteilungen zeigen.",
+      rmDenied: "Android blockiert Mitteilungen dieser App. Erlaube sie in der App-Info unter Benachrichtigungen.",
+      rmGone: "Die Verbindung für Mitteilungen ist verloren gegangen. Bitte richte sie neu ein.",
+      rmNet: "Das hat nicht geklappt. Die App braucht dafür kurz Internet.",
+      rmZone: (h2) => `Dein Handy ist jetzt in einer anderen Zeitzone. Die Mitteilung käme um ${h2} Uhr. Hinterlege den Code neu.`,
+      rmZoneS: "Andere Zeitzone: Die Mitteilung braucht einen neuen Code.",
+      rmLate: "Seit Tagen kam nichts an. GitHub pausiert Zeitpläne nach 60 Tagen ohne Änderung. Öffne die Seite und tippe auf „Enable workflow“.",
+      rmTitle: "Mitteilung einrichten",
+      rmWhy: "Eine App ohne Server kann sich nicht selbst um 21 Uhr melden. Das übernimmt ein Zeitplan in Deinem GitHub-Konto. Er schickt nur ein leeres Signal, Deine Daten bleiben auf dem Handy.",
+      rm1: "Code kopieren",
+      rm1d: "Er enthält die Adresse dieses Handys für Mitteilungen. Behandle ihn wie ein Passwort.",
+      rm1b: "Code kopieren",
+      rm2: "Auf GitHub hinterlegen",
+      rm2d: "Bei Name <kbd>ERINNERUNG</kbd> eintippen, bei Secret den Code einfügen. Dann auf „Add secret“.",
+      rm2e: "Tippe auf den Stift neben <kbd>ERINNERUNG</kbd>, füge den neuen Code ein und speichere. Fehlt der Eintrag, lege ihn mit „New repository secret“ an.",
+      rm2b: "GitHub öffnen",
+      rm3: "Testen",
+      rm3d: "Tippe dort auf „Run workflow“ und bestätige mit dem grünen Knopf. Die Mitteilung kommt nach etwa einer Minute.",
+      rm3b: "Testseite öffnen",
+      calD: "Oder als Eintrag im Kalender",
       pdfTitle: (n) => `upgrade: ${n}`,
       minShort: "Min.",
       moreOptions: "Weitere Optionen",
@@ -842,7 +909,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.8.2";
+  var APP_VERSION = "1.9.0";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1, week: 1 },
@@ -1032,8 +1099,8 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
   function normEst(e, en, de) {
     if (!e || !en.e || !de.e || ![e.v, e.lo, e.hi].every(Number.isFinite) || !(e.lo < e.hi) || e.v < e.lo || e.v > e.hi || e.log && e.lo <= 0) return null;
-    const two = (a) => Array.isArray(a) ? [str(a[0], 24), str(a[1] ?? a[0], 24)] : ["", ""];
-    return { v: e.v, lo: e.lo, hi: e.hi, st: e.st > 0 ? e.st : 0, log: !!e.log, year: !!e.year, u: two(e.u), pre: two(e.pre) };
+    const two2 = (a) => Array.isArray(a) ? [str(a[0], 24), str(a[1] ?? a[0], 24)] : ["", ""];
+    return { v: e.v, lo: e.lo, hi: e.hi, st: e.st > 0 ? e.st : 0, log: !!e.log, year: !!e.year, u: two2(e.u), pre: two2(e.pre) };
   }
   function normCard(c, pack) {
     if (!c || typeof c !== "object" || !str(c.id, 80)) return null;
@@ -1049,10 +1116,10 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
   function normPack(p) {
     if (!p || p.format !== FORMAT || !Array.isArray(p.cards) || !str(p.id, 60)) return null;
-    const two = (o) => ({ en: str(o?.en, 200) || str(o?.de, 200), de: str(o?.de, 200) || str(o?.en, 200) });
+    const two2 = (o) => ({ en: str(o?.en, 200) || str(o?.de, 200), de: str(o?.de, 200) || str(o?.en, 200) });
     const list = p.cards.map((c) => normCard(c, p.id)).filter(Boolean);
     if (!list.length) return null;
-    return { format: FORMAT, schema: 1, id: str(p.id, 60), version: +p.version || 1, date: str(p.date, 20), title: two(p.title), cards: list, books: (Array.isArray(p.books) ? p.books : []).map(normBook).filter(Boolean), collections: (Array.isArray(p.collections) ? p.collections : []).map((k) => ({ id: str(k.id, 60), title: two(k.title), about: two(k.about), cards: (k.cards || []).filter((x) => typeof x === "string") })).filter((k) => k.id && k.cards.length) };
+    return { format: FORMAT, schema: 1, id: str(p.id, 60), version: +p.version || 1, date: str(p.date, 20), title: two2(p.title), cards: list, books: (Array.isArray(p.books) ? p.books : []).map(normBook).filter(Boolean), collections: (Array.isArray(p.collections) ? p.collections : []).map((k) => ({ id: str(k.id, 60), title: two2(k.title), about: two2(k.about), cards: (k.cards || []).filter((x) => typeof x === "string") })).filter((k) => k.id && k.cards.length) };
   }
   var ordered = () => [...packs.values()].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
   function rebuild() {
@@ -1192,7 +1259,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     return main.map((c) => c.id);
   }
   function supply(m, shown) {
-    const s = S.settings, r = today(), seed = `${r.day}/${r.salt || 0}/${shown.length}`, add = pick(m, s.mix, s.topics, seed, [...shown, ...r.read]), neu = add.length;
+    const s = S.settings, r = today(), seed = `${r.day}/${r.salt || 0}/${shown.length}`, keep = S.meta.next?.id, add = pick(m, s.mix, s.topics, seed, [...shown, ...r.read, ...keep ? [keep] : []]), neu = add.length;
     if (add.length < m) {
       const pool = allCards().filter((c) => (s.mix !== "topic" || s.topics.includes(c.topic)) && lvOk(c, s.levels)).length, near = shown.slice(-Math.floor(pool * 0.7) || shown.length);
       add.push(...pick(m - add.length, s.mix, s.topics, seed + "b", [...near, ...add]));
@@ -1203,6 +1270,19 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       if (k > 0) [add[0], add[k]] = [add[k], add[0]];
     }
     return add;
+  }
+  var suits = (c) => c && !S.seen[c.id] && !c.est && lvOk(c, S.settings.levels) && (S.settings.mix !== "topic" || S.settings.topics.includes(c.topic));
+  function teased() {
+    const n = S.meta.next;
+    S.meta.next = null;
+    return n && cards.has(n.id) && suits(card(n.id)) ? [n.id] : [];
+  }
+  function tease(ids) {
+    const n = S.meta.next, r = today(), s = S.settings;
+    if (n && !ids.includes(n.id) && suits(cards.get(n.id))) return;
+    const id = pick(12, s.mix, s.topics, `${r.day}/morgen/${ids.length}`, [...ids, ...r.read]).find((x) => suits(card(x))), c = id && card(id);
+    S.meta.next = c ? { id, en: c.en.t, de: c.de.t } : null;
+    save("meta");
   }
   function markRead(id) {
     markSeen(id);
@@ -1369,15 +1449,15 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     return new Promise((res) => {
       let v = null;
       const el2 = sheet(title, `<label class="fld"><span>${esc(label)}</span><input id="asktext" type="text" maxlength="60" autocomplete="off" autofocus value="${esc(value || "")}"></label><div class="btns"><button class="btn" data-x>${esc(t("cancel"))}</button><button class="btn pri" data-y>${esc(yes)}</button></div>`, { onclose: () => res(v) });
-      const i = $("input", el2), go = () => {
+      const i = $("input", el2), go2 = () => {
         if (i.value.trim()) {
           v = i.value.trim();
           back();
         } else i.focus();
       };
-      $("[data-y]", el2).onclick = go;
+      $("[data-y]", el2).onclick = go2;
       i.onkeydown = (e) => {
-        if (e.key === "Enter") go();
+        if (e.key === "Enter") go2();
       };
     });
   }
@@ -1501,14 +1581,14 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
         if (!cur) page();
         const te = new TextEncoder(), out = [];
         let len = 0;
-        const off = [];
+        const off2 = [];
         const add = (b) => {
           const u = typeof b === "string" ? te.encode(b) : b;
           out.push(u);
           len += u.length;
         };
         const obj = (n2, fn) => {
-          off[n2] = len;
+          off2[n2] = len;
           add(`${n2} 0 obj
 `);
           fn();
@@ -1540,7 +1620,7 @@ stream
 0 ${n}
 0000000000 65535 f 
 `);
-        for (let i = 1; i < n; i++) add(String(off[i]).padStart(10, "0") + " 00000 n \n");
+        for (let i = 1; i < n; i++) add(String(off2[i]).padStart(10, "0") + " 00000 n \n");
         add(`trailer
 <</Size ${n}/Root 1 0 R>>
 startxref
@@ -2324,8 +2404,8 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
       let r = a;
       if (r > 90 || r <= -90) r += 180;
       const vert = Math.abs(Math.abs(r) - 90) < 1;
-      const off = o.off ?? 7;
-      const up = vert ? [-off, 0] : [Math.sin(r * Math.PI / 180) * off, -Math.cos(r * Math.PI / 180) * off];
+      const off2 = o.off ?? 7;
+      const up = vert ? [-off2, 0] : [Math.sin(r * Math.PI / 180) * off2, -Math.cos(r * Math.PI / 180) * off2];
       s += tx(o.lx ?? mx + up[0], o.ly ?? my + up[1], en, de, { an: "middle", a: o.a, r: o.flat ? 0 : vert ? -90 : f(r), z: o.z });
     }
     return s;
@@ -2578,13 +2658,13 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
     const s = 1.75 * m / 160, g = y - 79 * s, w = (v) => `<g class="fig" style="--fw:${f(Math.max(0.9, Math.min(2.3, s * 3.4)))}px">${v}</g>`;
     if (d < 10) {
       const hx2 = x - 1.15 * m, a2 = man({ x: hx2, y: g, s, torso: -84, head: -74, legF: { to: [hx2 + 13 * s, y - 4 * s], b: -1 }, legB: { to: [hx2 - 15 * s, y - 4 * s], b: -1 }, armF: { to: [x - 0.52 * m, y - 0.78 * m], b: 1 }, armB: { to: [x - 0.66 * m, y - 0.72 * m], b: 1 } }), c = [x - 0.5 * m, y - 0.72 * m], u = (v) => v * m;
-      const can = S2(po([[c[0] - u(0.17), c[1] - u(0.13)], [c[0] + u(0.1), c[1] - u(0.06)], [c[0] + u(0.06), c[1] + u(0.2)], [c[0] - u(0.23), c[1] + u(0.14)]])) + L2(`M${f(c[0] + u(0.07))} ${f(c[1] + u(0.1))}L${f(c[0] + u(0.33))} ${f(c[1] + u(0.06))}L${f(c[0] + u(0.36))} ${f(c[1] + u(0.02))}`) + A(`M${f(c[0] - u(0.17))} ${f(c[1] - u(0.13))}Q${f(c[0] - u(0.1))} ${f(c[1] - u(0.36))} ${f(c[0] + u(0.1))} ${f(c[1] - u(0.06))}`);
+      const can2 = S2(po([[c[0] - u(0.17), c[1] - u(0.13)], [c[0] + u(0.1), c[1] - u(0.06)], [c[0] + u(0.06), c[1] + u(0.2)], [c[0] - u(0.23), c[1] + u(0.14)]])) + L2(`M${f(c[0] + u(0.07))} ${f(c[1] + u(0.1))}L${f(c[0] + u(0.33))} ${f(c[1] + u(0.06))}L${f(c[0] + u(0.36))} ${f(c[1] + u(0.02))}`) + A(`M${f(c[0] - u(0.17))} ${f(c[1] - u(0.13))}Q${f(c[0] - u(0.1))} ${f(c[1] - u(0.36))} ${f(c[0] + u(0.1))} ${f(c[1] - u(0.06))}`);
       let dr = "";
       if (d || !done) for (let i = 0; i < 6; i++) {
         const q = i / 5, X0 = c[0] + u(0.37) + q * u(0.1), Y0 = c[1] + u(0.1) + i * 37 % 10 / 10 * u(0.42);
         dr += `M${f(X0)} ${f(Y0)}l${f(u(0.012))} ${f(u(0.06))}`;
       }
-      return { back: w(a2.svg), front: w(can) + `<path class="a" style="--ac:#7fccf4;stroke-width:1.8px" d="${dr}"/>` };
+      return { back: w(a2.svg), front: w(can2) + `<path class="a" style="--ac:#7fccf4;stroke-width:1.8px" d="${dr}"/>` };
     }
     const read = (hx2, hy2, o = {}) => {
       const b = [hx2 + 25 * s, hy2 - 34 * s], a2 = man({ x: hx2, y: hy2, s, torso: -94, head: -76, legF: o.dangle ? [8, 80, 14] : [4, 88, 2], legB: o.dangle ? [16, 98, 20] : [10, 96, 2], armF: { to: b, b: 1 }, armB: { to: [b[0] - 3 * s, b[1] + 5 * s], b: 1 } });
@@ -2866,10 +2946,12 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       } else {
         far = f2 ? far : r.at || 0;
         rest();
+        if (!r.ids.length && !r.read.length && !r.salt) r.ids.push(...teased());
       }
       if (r.ids.length < 8) r.ids.push(...supply(8 - r.ids.length, r.ids));
       r.at = 0;
       save("round");
+      tease(r.ids);
       mile = null;
       shownLang = lang();
       stale = again = false;
@@ -3517,6 +3599,129 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
 
   // src/js/settings.js
   init_db();
+
+  // src/js/remind.js
+  init_db();
+  var REPO = "https://github.com/Maximilian99-hub/upgrade";
+  var FLOW = REPO + "/actions/workflows/erinnerung.yml";
+  var HOUR = 21;
+  var b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  var zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  var clock = (z, d = /* @__PURE__ */ new Date()) => {
+    try {
+      return d.toLocaleTimeString("en-GB", { timeZone: z, hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return "";
+    }
+  };
+  var code = (p) => "upgrade." + b64(new TextEncoder().encode(JSON.stringify({ u: p.u, x: p.x, y: p.y, d: p.d, z: p.z, h: p.h })));
+  var can = () => !PREVIEW && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  async function status() {
+    if (!can()) return { s: "none" };
+    if (Notification.permission === "denied") return { s: "denied" };
+    const p = await get("kv", "push").catch(() => null);
+    if (!p) return { s: "off" };
+    const sub = await navigator.serviceWorker.getRegistration().then((r) => r?.pushManager.getSubscription()).catch(() => null);
+    if (!sub || sub.endpoint !== p.u) return { s: "gone" };
+    const got = (await get("kv", "knock").catch(() => null))?.at || 0, last = got > p.at ? got : 0;
+    if (clock(p.z) !== clock(zone())) return { s: "zone", p };
+    return { s: Date.now() - (last || p.at) > 3 * 864e5 ? "late" : last ? "on" : "wait", last, p };
+  }
+  async function enroll() {
+    const reg = await navigator.serviceWorker.ready;
+    let p = await get("kv", "push").catch(() => null), sub = await reg.pushManager.getSubscription();
+    if (!p || !sub || sub.endpoint !== p.u) {
+      if (sub) await sub.unsubscribe().catch(() => {
+      });
+      const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]), j = await crypto.subtle.exportKey("jwk", k.privateKey);
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: new Uint8Array(await crypto.subtle.exportKey("raw", k.publicKey)) });
+      p = { u: sub.endpoint, x: j.x, y: j.y, d: j.d, h: HOUR };
+    }
+    p = { ...p, z: zone(), at: Date.now() };
+    await put("kv", p, "push");
+    return p;
+  }
+  async function off() {
+    const r = await navigator.serviceWorker.getRegistration(), sub = await r?.pushManager.getSubscription().catch(() => null);
+    await sub?.unsubscribe().catch(() => {
+    });
+    await del("kv", "push");
+  }
+  var sample = async () => {
+    if (await Notification.requestPermission() !== "granted") return false;
+    (await navigator.serviceWorker.ready).active.postMessage("knock");
+    return true;
+  };
+  var when2 = (at3) => {
+    const d = new Date(at3), l = lang() === "de" ? "de-DE" : "en-GB", k = dayKey(d), h2 = d.toLocaleTimeString(l, { hour: "2-digit", minute: "2-digit" });
+    return k === dayKey() ? t("rmToday")(h2) : k === dayKey(new Date(Date.now() - 864e5)) ? t("rmYest")(h2) : d.toLocaleDateString(l, { day: "numeric", month: "long" });
+  };
+  var btn = (k, l, c = "") => `<button class="btn ${c}" data-rm2="${k}">${esc(t(l))}</button>`;
+  var two = (...b) => `<div class="btns two">${b.join("")}</div>`;
+  var go = (u, l) => `<a class="btn" target="_blank" rel="noopener noreferrer" href="${u}">${icon("link")}${esc(t(l))}</a>`;
+  function remindHtml(x) {
+    const p = (k, ...a) => `<p class="note${/Zone|Late|Gone|Denied/.test(k) ? " warn" : ""}">${esc(a.length ? t(k)(...a) : t(k))}</p>`;
+    return `<h2>${esc(t("reminder"))}</h2>` + ({
+      none: () => p("rmD") + p(PREVIEW ? "previewNo" : "rmNone"),
+      denied: () => p("rmDenied"),
+      off: () => p("rmD") + btn("set", "rmSet", "pri"),
+      gone: () => p("rmGone") + btn("set", "rmSet", "pri"),
+      zone: () => p("rmZone", clock(zone(), new Date(Date.now() + gapMs(x.p)))) + two(btn("set", "rmRenew", "pri"), btn("off", "rmOff")),
+      wait: () => p("rmWait") + two(btn("set", "rmSteps", "pri"), btn("test", "rmTest")) + btn("off", "rmOff"),
+      on: () => p("rmOn", when2(x.last)) + two(btn("test", "rmTest"), btn("off", "rmOff")),
+      late: () => p("rmLate") + two(go(FLOW, "rmFlow"), btn("set", "rmSteps")) + btn("off", "rmOff")
+    }[x?.s] || (() => p("rmD")))();
+  }
+  var gapMs = (p) => {
+    const [a, b] = clock(p.z).split(":").map(Number);
+    return (p.h * 60 - a * 60 - b + 1440) % 1440 * 6e4;
+  };
+  async function remindDo(k, done) {
+    if (k === "off") {
+      await off();
+      toast(t("rmIsOff"));
+      return done();
+    }
+    if (k === "test") {
+      if (!await sample()) done();
+      return;
+    }
+    if (await Notification.requestPermission() !== "granted") return done();
+    const had = !!await get("kv", "push").catch(() => null);
+    let p;
+    try {
+      p = await enroll();
+    } catch (e) {
+      console.warn("Mitteilung", e);
+      toast(t("rmNet"), null, null, 6e3);
+      return done();
+    }
+    const step = (n, a, b, c) => `<li><b>${esc(t(a))}</b><p>${t(b)}</p>${c}</li>`;
+    const el2 = sheet(t("rmTitle"), `<p class="note">${esc(t("rmWhy"))}</p><ol class="steps">${step(1, "rm1", "rm1d", `<button class="btn pri" data-copy>${icon("copy")}${esc(t("rm1b"))}</button>`)}${step(2, "rm2", had ? "rm2e" : "rm2d", go(REPO + "/settings/secrets/actions" + (had ? "" : "/new"), "rm2b"))}${step(3, "rm3", "rm3d", go(FLOW, "rm3b"))}</ol>`, { onclose: done });
+    $("[data-copy]", el2).onclick = async (e) => {
+      const b = e.currentTarget;
+      if (await copy(code(p))) {
+        b.innerHTML = icon("check") + esc(t("copied"));
+        b.classList.remove("pri");
+      }
+    };
+  }
+  async function remindCheck(open) {
+    const x = await status();
+    if (x.s === "zone" && S.meta.zone !== zone()) {
+      S.meta.zone = zone();
+      save("meta");
+      toast(t("rmZoneS"), t("rmFix"), open, 9e3);
+      return;
+    }
+    if (x.s === "off" && !S.meta.rm && !S.first) {
+      S.meta.rm = 1;
+      save("meta");
+      toast(t("rmNew"), t("rmSet"), open, 9e3);
+    }
+  }
+
+  // src/js/settings.js
   function applyLook() {
     document.documentElement.style.setProperty("--fs", S.settings.text);
   }
@@ -3525,7 +3730,11 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     const st = $(".stage", el2), s = S.settings;
     $(".langslot", el2).append(ctx2.langBtn());
     $("[data-back]", el2).onclick = () => back();
-    let persisted = null;
+    let persisted = null, rm = null;
+    const check = async () => {
+      rm = await status();
+      draw();
+    };
     navigator.storage?.persisted?.().then((v) => {
       persisted = v;
       draw();
@@ -3538,12 +3747,12 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
       const top = st.scrollTop;
       st.innerHTML = `<div class="setlist">
 <section><h2>${esc(t("perRound"))}</h2>${pick2("count", [[5, "5"], [7, "7"], [10, "10"]])}</section>
+<section>${remindHtml(rm)}${rm && ["on", "wait"].includes(rm.s) ? "" : `<a class="lnk cal" target="_blank" rel="noopener noreferrer" href="${calUrl()}">${esc(t("calD"))}</a>`}</section>
 <section><h2>${esc(t("guessT"))}</h2><p class="note">${esc(t("guessD"))}</p>${pick2("guess", [[1, t("on")], [0, t("off")]])}</section>
 <section><h2>${esc(t("week"))}</h2><p class="note">${esc(t("weekD"))}</p>${pick2("week", [[1, t("on")], [0, t("off")]])}</section>
 <section><h2>${esc(t("textSize"))}</h2>${pick2("text", [[0.92, t("small")], [1, t("normal")], [1.14, t("large")]])}</section>
 <section><h2>${esc(t("backup"))}</h2><p class="note">${esc(t("backupD"))} ${esc(S.meta.backup ? t("lastBackup")(new Date(S.meta.backup).toLocaleDateString(lang() === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" })) : t("noBackup"))}.</p><div class="btns two"><button class="btn" data-exp>${esc(t("doExport"))}</button><button class="btn" data-imp>${esc(t("doImport"))}</button></div>${persisted === false && !PREVIEW ? `<p class="note">${esc(t("storageNo"))}</p>` : ""}${memoryOnly ? `<p class="note warn">${esc(t("memOnly"))}</p>` : ""}</section>
 <section><h2>${esc(t("packs"))}</h2>${ordered().map((p) => `<div class="packrow"><div><b>${esc(p.title[lang()])}</b><small>${esc(t("packCards")(p.cards.length))}${p.src === "import" ? ", " + esc(t("packIn")) : ""}</small></div>${p.src === "import" ? `<button class="chip" data-rm="${esc(p.id)}">${esc(t("packRemove"))}</button>` : ""}</div>`).join("")}<button class="btn" data-imp>${icon("plus")}${esc(t("importPack"))}</button></section>
-<section><h2>${esc(t("reminder"))}</h2><p class="note">${esc(t("reminderD"))}</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${calUrl()}">${icon("link")}${esc(t("reminderAdd"))}</a></section>
 <section><h2>${esc(t("app"))}</h2>${ctx2.canInstall() ? `<button class="btn pri" data-inst>${esc(t("installApp"))}</button>` : ""}<p class="note">${esc(t("version"))} ${esc(APP_VERSION)}. ${esc(PREVIEW ? t("offlinePrev") : navigator.serviceWorker?.controller ? t("offlineYes") : t("offlineNo"))}.</p>${S.miss ? `<p class="note warn">${esc(t("missing")(S.miss.join(", ")))}</p>` : ""}<p class="note">${esc(t("rights"))}</p></section></div>`;
       st.scrollTop = top;
     };
@@ -3589,13 +3798,26 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
           location.reload();
         });
       }
+      if (d.rm2) {
+        b.disabled = true;
+        await remindDo(d.rm2, check);
+        b.disabled = false;
+      }
       if ("inst" in d) {
         await ctx2.install();
         draw();
       }
     };
     draw();
-    overlay(el2, { relang: draw, onclose: () => ctx2.refresh() });
+    check();
+    const seen = () => {
+      if (document.visibilityState === "visible") check();
+    };
+    document.addEventListener("visibilitychange", seen);
+    overlay(el2, { relang: draw, onclose: () => {
+      document.removeEventListener("visibilitychange", seen);
+      ctx2.refresh();
+    } });
   }
 
   // src/js/main.js
@@ -3693,7 +3915,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     view.enter?.();
     frame();
   }
-  function show2(k, go) {
+  function show2(k, go2) {
     if (k === name) {
       if (k === "today") ctx.home();
       else (view.el.querySelector?.(".feed") || view.el).scrollTo({ top: 0, behavior: "smooth" });
@@ -3701,7 +3923,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     }
     if (k === "today") {
       jump = true;
-      onward = !!go;
+      onward = !!go2;
       back();
       return;
     }
@@ -3827,6 +4049,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
       }
     }
     worker();
+    if (to === "today" && !fresh.length && !q.size) remindCheck(() => settings(ctx));
   })();
   if (PREVIEW) window.__ctx = { S, show: show2, put };
 })();
