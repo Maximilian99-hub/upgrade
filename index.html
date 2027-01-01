@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.8.0-366182ac">
+<meta name="build" content="1.8.1-a57caf68">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -842,7 +842,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.8.0";
+  var APP_VERSION = "1.8.1";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1, week: 1 },
@@ -2686,10 +2686,13 @@ ${n ? `<ul class="plan">${last ? `<li class="on"><b>${esc(t("stDay")(last[0]))}<
 
   // src/js/week.js
   var hue = (b) => TOPICS[fromBook(b)[0]?.topic]?.c || "var(--brass)";
-  var order = () => [...books.values()].filter((b) => fromBook(b).length).map((b, i) => [b.lv, fromBook(b)[0].topic === "money" ? 0 : 1, -b.en.k.length, i, b]).sort((x, y) => {
-    for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i];
-    return 0;
-  }).map((x) => x[4]);
+  var order = () => {
+    const age = Object.fromEntries(ordered().map((p, i, a) => [p.id, a.length - i]));
+    return [...books.values()].filter((b) => fromBook(b).length).map((b, i) => [b.lv, fromBook(b)[0].topic === "money" ? 0 : 1, -b.en.k.length, age[fromBook(b).at(-1).pack] || 99, i, b]).sort((x, y) => {
+      for (let i = 0; i < 5; i++) if (x[i] !== y[i]) return x[i] - y[i];
+      return 0;
+    }).map((x) => x[5]);
+  };
   var nextBook = () => {
     const l = order().filter((b) => b.id !== S.week.id);
     return l.find((b) => !S.week.done.includes(b.id)) || l[0] || null;
