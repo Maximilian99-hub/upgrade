@@ -22,7 +22,7 @@ jobs:
           // Weckt die App „upgrade“ auf dem Handy. Gesendet wird ein leeres Signal, Text und Entscheidung entstehen auf dem Gerät.
           import { createPrivateKey, sign } from 'node:crypto';
           const roh = (process.env.ERINNERUNG || '').trim(), sofort = process.env.GITHUB_EVENT_NAME !== 'schedule';
-          if (!roh) { console.log('Noch kein Code hinterlegt. In der App unter Einstellungen, Mitteilung um 21 Uhr, einrichten.'); process.exit(sofort ? 1 : 0); }
+          if (!roh) { console.log(`${sofort ? '::warning::' : ''}Noch kein Code hinterlegt. In der App unter Einstellungen, Mitteilung um 21 Uhr, einrichten.`); process.exit(0); }
           const b64 = x => Buffer.from(x).toString('base64url');
           let c; try { c = JSON.parse(Buffer.from(roh.replace(/^upgrade\./, ''), 'base64url').toString('utf8')); if (!/^https:\/\//.test(c.u) || !c.d) throw 0; } catch { console.log('::error::Der hinterlegte Code ist unvollständig. Bitte in der App neu kopieren.'); process.exit(1); }
           // Uhrzeit auf dem Handy in Minuten seit Mitternacht
