@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.7.0-d155ba84">
+<meta name="build" content="1.8.0-366182ac">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -366,7 +366,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       mixFull: "Full mix",
       mixTopicD: "Only the topics you pick below.",
       mixLightD: "Mostly core topics, now and then a surprise.",
-      mixFullD: "All eight topics in equal shares.",
+      mixFullD: "All eight topics. Those with more cards come up a little more often.",
       ideas: (n) => `${n} ideas`,
       idea1: "1 idea",
       minutes: (n) => `about ${n} minutes`,
@@ -612,7 +612,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       mixFull: "Alles gemischt",
       mixTopicD: "Nur die Themen, die Du unten auswählst.",
       mixLightD: "Kernthemen und ab und zu eine Überraschung.",
-      mixFullD: "Alle acht Themen zu gleichen Teilen.",
+      mixFullD: "Alle acht Themen. Wo es mehr Karten gibt, kommen sie etwas öfter.",
       ideas: (n) => `${n} Ideen`,
       idea1: "1 Idee",
       minutes: (n) => `etwa ${n} Minuten`,
@@ -842,7 +842,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.7.0";
+  var APP_VERSION = "1.8.0";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
     settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1, week: 1 },
@@ -1078,7 +1078,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     rebuild();
   }
   async function loadPacks() {
-    const list = JSON.parse("[\"cards-01.json\",\"cards-02.json\",\"cards-03.json\",\"cards-04.json\"]");
+    const list = JSON.parse("[\"cards-01.json\",\"cards-02.json\",\"cards-03.json\",\"cards-04.json\",\"cards-05.json\"]");
     if (PREVIEW) for (const el2 of document.querySelectorAll("script[data-pack]")) {
       try {
         addPack(JSON.parse(el2.textContent), "app");
@@ -3130,7 +3130,7 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     if (!all2.length) return "";
     const spine = (b) => {
       const cs = bookCards(b), r = cs.filter((c) => S.seen[c.id]).length, name2 = b.s || b.ti, k = [...b.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7);
-      const by = author(b).replace(/ (und|and|u\. a\.).*$/, "").split(" ").at(-1), lines = Math.min(3, Math.ceil(name2.length * 7.9 / (138 + 7 * (k % 5) - by.length * 6)));
+      const by = author(b).replace(/ (und|and|u\. a\.|Jr\.).*$/, "").split(" ").at(-1), lines = Math.min(3, Math.ceil(name2.length * 7.9 / (138 + 7 * (k % 5) - by.length * 6)));
       return `<button class="spine" style="--ac:${hue2(b)};--h:${k % 5};--w:${25 + 16 * lines}px;--r:${Math.round(r / cs.length * 100)}%" data-book="${esc(b.id)}" aria-label="${esc(t("bookA")(b.ti, author(b), cs.length, r))}"><b>${esc(name2)}</b><small>${esc(by)}</small></button>`;
     };
     return `<h2>${esc(t("shelf"))}</h2><p class="shd">${esc(t("shelfD")(all2.length))}</p>${[1, 2, 3].map((l) => {
