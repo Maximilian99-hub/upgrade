@@ -3,40 +3,48 @@
 name: Erinnerung
 on:
   schedule:
-    # Stündlich in den Zeiten, in denen es in Australien, Asien oder Europa 21 Uhr wird. Nur ein Lauf am Tag sendet.
-    - cron: '47 7-14,18-20 * * *'
+    # GitHub startet Zeitpläne oft verspätet. Darum mehrere Anläufe rund um 21 Uhr Ortszeit, nur einer am Abend sendet. Zeiten in UTC.
+    - cron: '7,22,37,52 9-11,18-20 * * *' # Ostaustralien, Mitteleuropa
+    - cron: '22,52 7,8,12-14,17 * * *' # Neuseeland, Asien
   workflow_dispatch:
-permissions: {}
-concurrency:
-  group: erinnerung
+# Nur lesen, ob heute Abend schon ein Anlauf gesendet hat
+permissions:
+  actions: read
 jobs:
   wecken:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Signal senden
         env:
           ERINNERUNG: ${{ secrets.ERINNERUNG }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           cat > wecken.mjs <<'ENDE'
           // Weckt die App „upgrade“ auf dem Handy. Gesendet wird ein leeres Signal, Text und Entscheidung entstehen auf dem Gerät.
           import { createPrivateKey, sign } from 'node:crypto';
-          const roh = (process.env.ERINNERUNG || '').trim(), sofort = process.env.GITHUB_EVENT_NAME !== 'schedule';
-          if (!roh) { console.log(`${sofort ? '::warning::' : ''}Noch kein Code hinterlegt. In der App unter Einstellungen, Mitteilung um 21 Uhr, einrichten.`); process.exit(0); }
+          const env = process.env, roh = (env.ERINNERUNG || '').trim(), sofort = env.GITHUB_EVENT_NAME !== 'schedule', ende = (s, n = 0) => { console.log(s); process.exit(n); };
+          if (!roh) ende(`${sofort ? '::warning::' : ''}Noch kein Code hinterlegt. In der App unter Einstellungen, Mitteilung um 21 Uhr, einrichten.`);
           const b64 = x => Buffer.from(x).toString('base64url');
-          let c; try { c = JSON.parse(Buffer.from(roh.replace(/^upgrade\./, ''), 'base64url').toString('utf8')); if (!/^https:\/\//.test(c.u) || !c.d) throw 0; } catch { console.log('::error::Der hinterlegte Code ist unvollständig. Bitte in der App neu kopieren.'); process.exit(1); }
-          // Uhrzeit auf dem Handy in Minuten seit Mitternacht
-          const uhr = () => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: c.z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':').map(Number); return h * 60 + m; };
+          let c; try { c = JSON.parse(Buffer.from(roh.replace(/^upgrade\./, ''), 'base64url').toString('utf8')); if (!/^https:\/\//.test(c.u) || !c.d) throw 0; } catch { ende('::error::Der hinterlegte Code ist unvollständig. Bitte in der App neu kopieren.', 1); }
+          // GitHub startet Zeitpläne oft verspätet, manchmal gar nicht. Deshalb gibt es mehrere Anläufe je Abend und nur einer sendet:
+          // Der erste ab 45 Minuten vor der Zeit wartet bis zur vollen Stunde. Alle weiteren sehen, dass er wartet oder schon gesendet hat, und hören auf.
           if (!sofort) {
-            const ziel = c.h * 60, jetzt = uhr(); if (jetzt < ziel - 25 || jetzt >= ziel + 35) { console.log('Gerade nicht dran.'); process.exit(0); }
-            if (jetzt < ziel) { console.log(`Noch ${ziel - jetzt} Minuten.`); await new Promise(r => setTimeout(r, (ziel - jetzt) * 60000)); }
+            const t0 = Date.now(), [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: c.z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t0).split(':').map(Number);
+            const noch = c.h * 60 - h * 60 - m, zeit = t0 - t0 % 6e4 + noch * 6e4; // Minuten bis zur gewünschten Uhrzeit auf dem Handy und der genaue Zeitpunkt
+            if (noch > 45 || noch <= -55) ende('Gerade nicht dran.');
+            const ich = +env.GITHUB_RUN_ID, laeufe = await fetch(`${env.GITHUB_API_URL}/repos/${env.GITHUB_REPOSITORY}/actions/workflows/erinnerung.yml/runs?event=schedule&per_page=30`, { headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json' } })
+              .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(x => x.workflow_runs.filter(r => r.id !== ich)).catch(e => { console.log(`Andere Anläufe sind nicht abrufbar (${e}), ich sende selbst.`); return []; });
+            if (laeufe.some(r => r.conclusion === 'success' && Date.parse(r.updated_at) >= zeit)) ende('Heute schon gesendet.');
+            if (laeufe.some(r => r.id < ich && r.status !== 'completed' && t0 - Date.parse(r.created_at) < 75 * 6e4)) ende('Ein früherer Anlauf wartet schon.');
+            if (zeit > Date.now()) { console.log(`Noch ${noch} Minuten.`); await new Promise(r => setTimeout(r, zeit - Date.now())); }
           }
-          const kopf = b64(JSON.stringify({ typ: 'JWT', alg: 'ES256' })), inhalt = b64(JSON.stringify({ aud: new URL(c.u).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: `https://github.com/${process.env.GITHUB_REPOSITORY || 'upgrade'}` }));
+          const kopf = b64(JSON.stringify({ typ: 'JWT', alg: 'ES256' })), inhalt = b64(JSON.stringify({ aud: new URL(c.u).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: `https://github.com/${env.GITHUB_REPOSITORY || 'upgrade'}` }));
           const key = createPrivateKey({ key: { kty: 'EC', crv: 'P-256', x: c.x, y: c.y, d: c.d }, format: 'jwk' }), sig = b64(sign('sha256', Buffer.from(`${kopf}.${inhalt}`), { key, dsaEncoding: 'ieee-p1363' }));
           const pub = b64(Buffer.concat([Buffer.from([4]), Buffer.from(c.x, 'base64url'), Buffer.from(c.y, 'base64url')]));
           const r = await fetch(c.u, { method: 'POST', headers: { Authorization: `vapid t=${kopf}.${inhalt}.${sig}, k=${pub}`, TTL: '7200', Urgency: 'high', Topic: 'upgrade', 'Content-Length': '0' } });
           if (r.ok) console.log('Signal gesendet.');
           else if (r.status === 404 || r.status === 410) console.log('::warning::Das Handy ist für Mitteilungen abgemeldet. Zum Einschalten in der App neu einrichten.');
-          else { console.log(`::error::Der Mitteilungsdienst antwortet mit ${r.status}.`); process.exit(1); }
+          else ende(`::error::Der Mitteilungsdienst antwortet mit ${r.status}.`, 1);
           ENDE
           node wecken.mjs
