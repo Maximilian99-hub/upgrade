@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#08171A">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Seven sourced ideas a day, drawn as technical drawings.">
-<meta name="build" content="1.6.2-8c0c408d">
+<meta name="build" content="1.7.0-d155ba84">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -123,6 +123,15 @@ html[lang=en] .lang i:first-child,html[lang=de] .lang i:last-child{background:va
 .streakv h2{font-size:calc(24px*var(--fs));margin-top:28px}.forest{display:flex;flex-wrap:wrap;align-items:flex-end;margin-top:12px;row-gap:16px}.forest figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:62px}.forest .sk{display:block}
 .forest figcaption{align-self:stretch;border-top:2px solid var(--ink);padding:6px 6px 0;text-align:center;font:500 14px/1.2 var(--cond);color:var(--ink3)}.forest figcaption b{display:block;color:var(--ink);font-weight:600;font-size:16px}
 
+/* Buch der Woche */
+.wkl{margin-top:5px;color:var(--ink3);font-size:calc(16px*var(--fs));line-height:1.4}.wkl .lnk{color:var(--ink2);text-align:left}
+.wk{--ac:var(--brass)}.wk .draw{height:auto;margin-bottom:12px}.wk .draw .sk{height:auto;max-height:calc(var(--vh)*.38)}.wk h2{font-size:calc(33px*var(--fs));line-height:1.08}.wk h3{color:var(--ink3);margin-top:12px}.wk .wkb+h2{margin-top:10px}.wk h3+h2{margin-top:3px}.wk .ans{margin-top:16px}.wk>.btn{margin-top:20px}.wk .key{margin-top:12px}.wk .acts{padding-top:14px;margin-bottom:-4px}
+.wkb{font:500 calc(18px*var(--fs))/1.2 var(--cond);color:var(--ink2)}.wkb small{display:block;margin-top:2px;font:400 calc(15px*var(--fs))/1.35 var(--body);color:var(--ink3)}html[lang=de] .wk h2{hyphens:auto}
+/* Frühere Aussagen: was nicht ganz passt, rutscht in eine zweite Spalte und ist damit unsichtbar. Das leere i erlaubt das auch der ersten */
+.wkp{flex:1 1 0;min-height:0;display:flex;flex-flow:column wrap;overflow:hidden;margin-top:12px}.wkp i{flex:none;width:100%;height:0}.wkp p{flex:none;width:100%;padding:8px 0;border-top:1px solid var(--line);color:var(--ink3);font-size:calc(15.5px*var(--fs));line-height:1.4}.wkp b{display:block;font:600 calc(16px*var(--fs))/1.2 var(--cond);color:var(--ink2);margin-bottom:3px}html[lang=de] .wkp p{hyphens:auto}
+.wkt{display:flex;align-items:center;gap:15px;width:100%;text-align:left}.wkt .pic{flex:none;width:128px;background:var(--bg2);border-radius:6px;padding:8px 6px 4px;overflow:hidden}.wkt .pic .sk{display:block;width:100%}.wkt>span:last-child{flex:1}.wkt b{display:block;font:600 calc(20px*var(--fs))/1.1 var(--cond)}.wkt small{display:block;margin-top:3px;color:var(--ink3);font-size:calc(14.5px*var(--fs));line-height:1.35}.wkt .on{color:var(--brass);font-family:var(--cond);font-weight:500;margin-top:5px}
+.wkm{margin-top:12px}.wkm .ic,.wkis .ic{width:18px;height:18px;color:var(--brass)}.wkis{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--brass);font:500 calc(16px*var(--fs))/1.2 var(--cond)}
+
 /* Listen */
 .searchbar label{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border:1.4px solid var(--line);border-radius:9px;color:var(--ink3)}.searchbar label:focus-within{border-color:var(--brass)}
 .searchbar input{flex:1;background:none;border:0;height:100%;color:var(--ink);font-size:17px}.searchbar input::placeholder{color:var(--ink3)}.searchbar input:focus-visible{outline:none}
@@ -169,7 +178,7 @@ html[lang=en] .lang i:first-child,html[lang=de] .lang i:last-child{background:va
 #toast span{padding:10px 0}#toast.on{opacity:1;transform:none;pointer-events:auto}#toast button{font:600 17px/1 var(--cond);color:#7a5200;height:48px;padding:0 4px;white-space:nowrap}
 
 /* kleine und breite Bildschirme */
-@media (max-height:720px){:root{--fs0:.94}body{font-size:calc(16px*var(--fs));line-height:1.42}.card>h2{font-size:calc(30px*var(--fs))}.draw{height:min(calc(var(--vh)*.37),calc((100vw - 2*var(--pad))*.75));margin-bottom:9px}.cover h1{font-size:calc(38px*var(--fs))}.seg{margin-top:12px}}
+@media (max-height:720px){:root{--fs0:.94}body{font-size:calc(16px*var(--fs));line-height:1.42}.card>h2{font-size:calc(30px*var(--fs))}.draw{height:min(calc(var(--vh)*.37),calc((100vw - 2*var(--pad))*.75));margin-bottom:9px}.cover h1{font-size:calc(38px*var(--fs))}.seg{margin-top:12px}.go{padding:6px 18px 2px}}
 @media (max-height:760px){.bar{display:none}.gl{margin:-3px 0 6px}}
 @media (max-width:400px){.top:has(#topic:not(:disabled)) .word{display:none}}
 @media (max-width:360px){:root{--pad:18px}.acts button{padding:0 6px;gap:5px}}
@@ -318,6 +327,22 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       share: "Share",
       deeper: "Go deeper",
       less: "Show less",
+      week: "Book of the week",
+      weekD: "One statement from one book, every evening in the middle of your round. After seven evenings, the next book begins. You can also choose it yourself on any book page.",
+      weekN: (n) => `Evening ${n} of 7`,
+      weekSay: (i, n) => `Statement ${i} of ${n}.`,
+      weekNew: "This book stays for seven evenings.",
+      weekBut: "No book is right about everything.",
+      weekOld: "So far",
+      weekAsk: "A question on the book",
+      weekAll: "What has stuck?",
+      weekAllD: (n) => `Six evenings, ${n} statements. Say them to yourself first, then reveal them.`,
+      weekNext: (ti) => `Next book: ${ti}`,
+      weekPage: "Book page",
+      weekWait: "waiting in today’s cards",
+      weekMake: "Make it the book of the week",
+      weekOn: "Now in today’s cards.",
+      weekIs: (n) => `Book of the week, evening ${n} of 7`,
       takeaways: "Key takeaways",
       caution: "Caution",
       shelf: "Bookshelf",
@@ -548,6 +573,22 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       share: "Teilen",
       deeper: "Mehr dazu",
       less: "Weniger",
+      week: "Buch der Woche",
+      weekD: "Jeden Abend eine Aussage aus einem Buch, mitten in Deiner Runde. Nach sieben Abenden beginnt das nächste. Auf jeder Buchseite kannst Du es auch selbst wählen.",
+      weekN: (n) => `Abend ${n} von 7`,
+      weekSay: (i, n) => `Aussage ${i} von ${n}.`,
+      weekNew: "Dieses Buch bleibt sieben Abende.",
+      weekBut: "Kein Buch hat mit allem recht.",
+      weekOld: "Bisher",
+      weekAsk: "Eine Frage zum Buch",
+      weekAll: "Was ist hängen geblieben?",
+      weekAllD: (n) => `Sechs Abende, ${n} Aussagen. Sag sie Dir erst selbst auf, dann deck sie auf.`,
+      weekNext: (ti) => `Nächstes Buch: ${ti}`,
+      weekPage: "Zur Buchseite",
+      weekWait: "wartet im Stapel von heute",
+      weekMake: "Zum Buch der Woche machen",
+      weekOn: "Liegt jetzt im Stapel von heute.",
+      weekIs: (n) => `Buch der Woche, Abend ${n} von 7`,
       takeaways: "Kernaussagen",
       caution: "Vorbehalt",
       shelf: "Bücherregal",
@@ -570,7 +611,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
       mixLight: "Leicht gemischt",
       mixFull: "Alles gemischt",
       mixTopicD: "Nur die Themen, die Du unten auswählst.",
-      mixLightD: "Vor allem Kernthemen, ab und zu eine Überraschung.",
+      mixLightD: "Kernthemen und ab und zu eine Überraschung.",
       mixFullD: "Alle acht Themen zu gleichen Teilen.",
       ideas: (n) => `${n} Ideen`,
       idea1: "1 Idee",
@@ -801,10 +842,10 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
   };
 
   // src/js/state.js
-  var APP_VERSION = "1.6.2";
+  var APP_VERSION = "1.7.0";
   var PREVIEW = typeof window !== "undefined" && !!window.__UPGRADE_PREVIEW__;
   var DEF = {
-    settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1 },
+    settings: { lang: "en", mix: "light", topics: ["money", "tech"], levels: [], count: 7, text: 1, guess: 1, week: 1 },
     favs: {},
     folders: [],
     seen: {},
@@ -813,6 +854,7 @@ html[lang=en] .sk .de,html[lang=de] .sk .en{display:none}
     quiz: {},
     tries: {},
     guess: {},
+    week: { id: "", n: 0, last: "", done: [] },
     meta: {}
   };
   var S = structuredClone(DEF);
@@ -1874,6 +1916,13 @@ ${cs.map((c) => "• " + (L(c).g || L(c).t)).join("\n")}`).join("\n\n");
       await put("clips", { id: String(c.id).slice(0, 60), title: String(c.title || "").slice(0, 300), text: c.text.slice(0, 2e5), url: /^https?:\/\//.test(c.url) ? c.url : "", at: +c.at || Date.now() });
       nc++;
     }
+    const wd = obj(d.week), ids = (a) => (Array.isArray(a) ? a : []).filter((x) => typeof x === "string").map((x) => x.slice(0, 40));
+    if (typeof wd.id === "string" && wd.id && (!S.week.id || dk.test(wd.last) && wd.last > (S.week.last || ""))) {
+      S.week.id = wd.id.slice(0, 40);
+      S.week.n = Math.min(7, Math.max(0, Math.round(+wd.n) || 0));
+      S.week.last = dk.test(wd.last) ? wd.last : "";
+    }
+    S.week.done = [.../* @__PURE__ */ new Set([...S.week.done, ...ids(wd.done)])].filter((x) => x !== S.week.id);
     save(...KEYS);
     await flushAll();
     return { favs: nf, clips: nc };
@@ -2635,6 +2684,87 @@ ${n ? `<ul class="plan">${last ? `<li class="on"><b>${esc(t("stDay")(last[0]))}<
     return n ? `<em class="${doneToday() ? "on" : ""}">${n}</em>` : "";
   };
 
+  // src/js/week.js
+  var hue = (b) => TOPICS[fromBook(b)[0]?.topic]?.c || "var(--brass)";
+  var order = () => [...books.values()].filter((b) => fromBook(b).length).map((b, i) => [b.lv, fromBook(b)[0].topic === "money" ? 0 : 1, -b.en.k.length, i, b]).sort((x, y) => {
+    for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i];
+    return 0;
+  }).map((x) => x[4]);
+  var nextBook = () => {
+    const l = order().filter((b) => b.id !== S.week.id);
+    return l.find((b) => !S.week.done.includes(b.id)) || l[0] || null;
+  };
+  function setWeek(id) {
+    const w = S.week;
+    if (w.id && w.id !== id && !w.done.includes(w.id)) w.done.push(w.id);
+    if (order().every((b) => b.id === id || w.done.includes(b.id))) w.done = [];
+    w.id = id;
+    w.n = 0;
+    w.last = "";
+    save("week");
+  }
+  function week() {
+    if (!S.settings.week) return null;
+    const w = S.week, d = dayKey(), ok = books.get(w.id) && fromBook(books.get(w.id)).length;
+    if (!ok || w.n >= 7 && w.last !== d) {
+      const b2 = ok ? nextBook() || books.get(w.id) : nextBook();
+      if (!b2) return null;
+      setWeek(b2.id);
+    }
+    const b = books.get(w.id), seen = w.n > 0 && w.last === d, i = Math.min(6, seen ? w.n - 1 : w.n), n = Math.min(6, b.en.k.length), card2 = bookCards(b)[0];
+    return { b, seen, i, n, card: card2, kind: i < n ? "say" : i === 6 ? "all" : i === n && b.en.c ? "but" : "ask" };
+  }
+  function weekSeen() {
+    const w = S.week, d = dayKey();
+    if (w.last === d) return;
+    w.n++;
+    w.last = d;
+    save("week");
+  }
+  var weekHead = (w) => `<span class="tn"><span>${esc(t("week"))}</span></span><small>${esc(t("weekN")(w.i + 1))}</small>`;
+  var weekHue = (w) => hue(w.b);
+  function bookScene(i, mark, col, cls2 = "") {
+    const hl = 5 + 3.1 * i, hr = 5 + 3.1 * (6 - i), mix2 = (a, b, k) => a.map((v, n) => v + (b[n] - v) * k), f2 = (a) => a.map((v) => +v.toFixed(1)).join(" ");
+    const side2 = (hh, s) => {
+      const X3 = (x) => 200 + s * x;
+      return [[X3(0), 199, X3(12), 190 - hh, X3(54), 189 - hh, X3(142), 203 - hh], [X3(0), 127, X3(10), 118 - hh, X3(46), 117 - hh, X3(118), 129 - hh]];
+    };
+    const edge = (a, lead = "M") => `${lead}${f2(a.slice(0, 2))}C${f2(a.slice(2, 4))} ${f2(a.slice(4, 6))} ${f2(a.slice(6))}`, rev = (a) => `L${f2(a.slice(6))}C${f2(a.slice(4, 6))} ${f2(a.slice(2, 4))} ${f2(a.slice(0, 2))}`;
+    const block = (hh, s, text) => {
+      const [a, b] = side2(hh, s), X3 = (x) => 200 + s * x, k = Math.round(hh / 3.1);
+      let o = `<path class="s" d="${edge(a)}L${X3(142)} 204H200Z"/>`;
+      for (let j = 1; j < k; j++) {
+        const c = [...a];
+        c[3] += j * 3.1;
+        c[5] += j * 3.1;
+        c[7] += j * 3.1;
+        o += `<path class="h" d="${edge(c)}"/>`;
+      }
+      o += `<path class="n" d="${edge(a)}${rev(b)}Z"/>`;
+      for (let r = 0; r < 5; r++) o += `<path class="${text ? "t" : "h"}" style="stroke-dasharray:${["22 5 31 5 17 5 29 90", "35 5 20 5 30 90", "18 5 27 5 38 90", "30 5 24 5 19 5 12 90", "24 5 33 90"][r]};stroke-dashoffset:-14" d="${edge(mix2(a, b, 0.2 + r * 0.15))}"/>`;
+      return o;
+    };
+    let g = "";
+    for (let x = -236; x < 640; x += 12) g += `M${x} 207l-8 8`;
+    return `<svg class="sk ${cls2}" style="--ac:${col}" viewBox="0 0 400 226" aria-hidden="true"><path class="h" d="${g}"/><path class="l" d="M-240 207H640"/><path class="n" d="M50 207L78 127H322L350 207Z"/>${block(hl, -1, true)}${block(hr, 1, false)}<path class="g" d="M200 199C204 152 230 108 286 90L269 22C225 40 204 82 200 127Z"/><text class="ta" x="240" y="100" text-anchor="middle" style="font-size:36px">${esc(mark)}</text><path class="b" d="M196.500 199H203.500V222L200 217.500L196.500 222Z"/></svg>`;
+  }
+  var sceneOf = (w, cls2) => bookScene(w.i, { say: w.i + 1, but: "!", ask: "?", all: "?" }[w.kind], hue(w.b), cls2);
+  function weekPage(w, open) {
+    const b = w.b, k = b[lang()], old = w.kind === "say" || w.kind === "but" ? k.k.slice(0, w.i).reverse().map((s, j) => `<p>${j ? "" : `<b>${esc(t("weekOld"))}</b>`}${esc(s)}</p>`).join("") : "", by = `<p class="wkb">${esc(b.ti)}<small>${esc(author(b))}, ${b.y}</small></p>`, o = w.card && L(w.card);
+    let x;
+    if (w.kind === "say") x = `${by}<h2>${esc(k.k[w.i])}</h2><p class="note">${esc(t("weekSay")(w.i + 1, w.n))}${w.i ? "" : ` ${esc(t("weekNew"))}`}</p>`;
+    else if (w.kind === "but") x = `${by}<h3>${esc(t("caution"))}</h3><h2>${esc(k.c)}</h2><p class="note">${esc(t("weekBut"))}</p>`;
+    else if (w.kind === "ask") x = `${by}<h3>${esc(t("weekAsk"))}</h3><h2>${esc(o.q)}</h2>${open ? `<p class="ans">${esc(o.a)}</p><p class="gistline">${esc(o.g)}</p>` : `<button class="btn pri" data-wk="open">${esc(t("reveal"))}</button>`}`;
+    else x = open ? `${by}<ul class="key">${k.k.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>${k.c ? `<p class="cav"><b>${esc(t("caution"))}</b>${esc(k.c)}</p>` : ""}<p class="note">${esc(t("weekNext")((nextBook() || b).ti))}</p>` : `${by}<h2>${esc(t("weekAll"))}</h2><p class="lead">${esc(t("weekAllD")(k.k.length))}</p><button class="btn pri" data-wk="open">${esc(t("revealG"))}</button>`;
+    return `<div class="cover wk">${open && w.kind === "all" ? "" : `<div class="draw">${sceneOf(w)}</div>`}${x}${old ? `<div class="wkp"><i></i>${old}</div>` : ""}<div class="acts"><button data-wk="book">${icon("book")}<span>${esc(t("weekPage"))}</span></button><button data-wk="home" class="end">${icon("top")}<span>${esc(t("home"))}</span></button></div></div>`;
+  }
+  function weekTile() {
+    const w = week();
+    if (!w) return "";
+    const b = w.b, k = b[lang()];
+    return `<h2>${esc(t("week"))}</h2><button class="wkt" data-book="${esc(b.id)}" style="--ac:${hue(b)}"><span class="pic">${sceneOf(w)}</span><span><b>${esc(b.ti)}</b><small>${esc(author(b))}, ${b.y}</small><small class="on">${esc(t("weekN")(w.i + 1))}${w.seen ? "" : `, ${esc(t("weekWait"))}`}</small></span></button>`;
+  }
+
   // src/js/today.js
   var F = (n) => n.toFixed(1);
   function stack2(ids, read, H = 300) {
@@ -2670,19 +2800,19 @@ ${n ? `<ul class="plan">${last ? `<li class="on"><b>${esc(t("stDay")(last[0]))}<
   };
   function todayView(ctx2) {
     const root = h('<div class="view"></div>'), s = S.settings, ruler = h('<div class="ruler" aria-hidden="true"></div>');
-    let f2 = null, cover, mile = null, day = "", far = 0, told = false, stale = false, shownLang = "";
+    let f2 = null, cover, mile = null, wk = null, wkEl = null, wkOpen = false, again = false, day = "", far = 0, told = false, stale = false, shownLang = "";
     const minutes = (n) => Math.max(1, Math.round(n * 0.7));
     const dueTry = () => Object.entries(S.tries).filter(([id, y]) => y.st === "open" && dayDiff(y.day, dayKey()) >= 1 && card(id))[0];
     const room = (used) => {
       const m = $("#main"), w = Math.min(m.clientWidth, 560) - 44;
-      return Math.max(214, Math.min(430, (m.clientHeight - used) * 400 / w));
+      return Math.max(200, Math.min(430, (m.clientHeight - used) * 400 / w));
     };
     function drawCover() {
-      const r = today(), left = goalLeft(), d = dueTry(), n = s.count, dt = /* @__PURE__ */ new Date(dayKey() + "T12:00:00"), read2 = r.done ? [] : r.read.slice(0, n), next = r.ids.filter((id) => !r.read.includes(id)).slice(0, r.done ? Math.min(n, 7) : left), plates2 = [...read2, ...next].filter((id) => card(id)), date = dt.toLocaleDateString(lang() === "de" ? "de-DE" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
+      const r = today(), left = goalLeft(), d = dueTry(), w = week(), n = s.count, dt = /* @__PURE__ */ new Date(dayKey() + "T12:00:00"), read2 = r.done ? [] : r.read.slice(0, n), next = r.ids.filter((id) => !r.read.includes(id)).slice(0, r.done ? Math.min(n, 7) : left), plates2 = [...read2, ...next].filter((id) => card(id)), date = dt.toLocaleDateString(lang() === "de" ? "de-DE" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
       const keep = $(".row1", cover)?.scrollLeft || 0;
       cover.innerHTML = `<div class="cover">${d ? `<section class="ask"><h3>${esc(t("tryAsk"))}</h3><p>${esc(L(card(d[0])).y || L(card(d[0])).t)}</p><div class="chips">${[["y", "tryY"], ["m", "tryM"], ["n", "tryN"], ["s", "tryS"]].map(([k, l]) => `<button class="chip" data-try="${k}">${esc(t(l))}</button>`).join("")}</div></section>` : ""}
-<div class="draw">${stack2(plates2, read2, room(444 + (d ? 190 : 0) + (ctx2.canInstall() ? 62 : 0)))}</div><h1>${esc(r.done ? t("doneT")(versionNo()) : `Upgrade ${versionNo(1)}`)}</h1>
-<p class="lead">${esc(date)}. ${r.done ? esc(t("doneN")(r.read.length)) : r.read.length ? esc(t("readN")(r.read.length, n)) : `${esc(n === 1 ? t("idea1") : t("ideas")(n))}, ${esc(t("minutes")(minutes(n)))}.`}${r.read.length ? ` <button class="lnk" data-read>${esc(t("readList"))}</button>` : ""}</p>
+<div class="draw">${stack2(plates2, read2, room(444 + (w ? 30 : 0) + (d ? 190 : 0) + (ctx2.canInstall() ? 62 : 0)))}</div><h1>${esc(r.done ? t("doneT")(versionNo()) : `Upgrade ${versionNo(1)}`)}</h1>
+<p class="lead">${esc(date)}. ${r.done ? esc(t("doneN")(r.read.length)) : r.read.length ? esc(t("readN")(r.read.length, n)) : `${esc(n === 1 ? t("idea1") : t("ideas")(n))}, ${esc(t("minutes")(minutes(n)))}.`}${r.read.length ? ` <button class="lnk" data-read>${esc(t("readList"))}</button>` : ""}</p>${w ? `<p class="wkl">${esc(t("week"))}: <button class="lnk" data-week>${esc(w.b.s || w.b.ti)}</button></p>` : ""}
 ${choice(s.mix, s.topics, s.levels)}${ctx2.canInstall() ? `<button class="btn inst">${esc(t("installApp"))}</button>` : ""}
 ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.read.length ? t("resume") : t("scroll"))}${icon("down")}</button>` : `<p class="note">${esc(t("emptyPool"))}</p>`}</div>`;
       const row = $(".row1", cover);
@@ -2693,6 +2823,19 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       mile.innerHTML = `<div class="cover end"><div class="draw">${streakScene(Math.max(250, Math.min(330, room(400))))}</div><h1>${esc(t("doneT")(versionNo()))}</h1><p class="lead">${esc(t("doneL")[i])}</p>
 <div class="streak"><b>${esc(n === 1 ? t("streak1") : t("streakN")(n))}</b><span>${esc(stageLine(n))}</span></div>
 <div class="btns two"><button class="btn" data-e="tree">${icon("streak")}${esc(t("seeTree"))}</button>${favList().length ? `<button class="btn" data-e="quiz">${icon("quiz")}${esc(t("quizFavs"))}</button>` : ""}</div><button class="go" data-next>${esc(t("keepOn"))}${icon("down")}</button></div>`;
+    }
+    const drawWeek = () => {
+      if (wkEl) wkEl.innerHTML = weekPage(wk, wkOpen);
+    }, onWeek = () => !!wkEl && !!f2?.api.pages[f2.api.index]?.contains(wkEl);
+    const head2 = () => ctx2.topic(f2.api.id, onWeek() ? [weekHead(wk), weekHue(wk)] : null);
+    function addWeek() {
+      wk = week();
+      wkEl = null;
+      wkOpen = false;
+      if (!wk || wk.seen) return;
+      wkEl = h('<div class="page"></div>');
+      drawWeek();
+      f2.api.insert(wkEl, 1 + Math.max(1, Math.floor((s.count - 1) / 2) - today().read.length));
     }
     function drawRuler() {
       const r = today(), id = f2?.api.id, n = s.count, at3 = r.read.indexOf(id);
@@ -2725,10 +2868,11 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       save("round");
       mile = null;
       shownLang = lang();
-      stale = false;
+      stale = again = false;
       cover = h('<div class="page"></div>');
       drawCover();
       f2 = feed(r.ids, { before: [() => cover], home: () => ctx2.home(), guess: true, onPage, onReveal: dwell });
+      addWeek();
       root.replaceChildren(f2, ruler);
       drawRuler();
       ctx2.topic(null);
@@ -2768,13 +2912,19 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
         ctx2.nav();
       }
       clearTimeout(root._t);
-      ctx2.topic(id);
+      head2();
       drawRuler();
       if (i > 0) ctx2.guard();
       else {
         drawCover();
         arrive();
       }
+      if (onWeek()) root._t = setTimeout(() => {
+        if (f2.isConnected && onWeek()) {
+          weekSeen();
+          drawCover();
+        }
+      }, 2500);
       if (!id) return;
       const r = today(), first = k > far;
       if (first) {
@@ -2808,6 +2958,12 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       } else if (b.classList.contains("inst")) ctx2.install().then(drawCover);
       else if (b.classList.contains("go")) f2.api.go(f2.api.index + 1, true);
       else if ("read" in d) ctx2.read([...today().read]);
+      else if ("week" in d) hooks.book(week().b.id);
+      else if (d.wk === "open") {
+        wkOpen = true;
+        drawWeek();
+      } else if (d.wk === "book") hooks.book(wk.b.id);
+      else if (d.wk === "home") ctx2.home();
       else if (d.try) {
         const [id, y] = dueTry() || [];
         if (!id) return;
@@ -2833,6 +2989,9 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       invalidate() {
         stale = true;
       },
+      restack() {
+        again = true;
+      },
       home() {
         f2.api.go(0, true);
       },
@@ -2841,7 +3000,7 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       },
       // Zurück aus einer anderen Ansicht: gleiche Stelle, außer Tag oder Kartenbestand haben sich geändert
       enter() {
-        if (stale || day !== dayKey()) return build(stale);
+        if (stale || again || day !== dayKey()) return build(stale);
         const i = f2.api.index;
         if (i < 0) return;
         f2.api.go(i);
@@ -2852,15 +3011,16 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
           if (mile) drawMile();
         }
         drawRuler();
-        ctx2.topic(f2.api.id);
+        head2();
         if (i > 0) ctx2.guard();
       },
       relang() {
         shownLang = lang();
         drawCover();
+        drawWeek();
         if (mile) drawMile();
         f2.api.relang();
-        ctx2.topic(f2.api.id);
+        head2();
       },
       cover: drawCover,
       leave() {
@@ -2873,12 +3033,12 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
         }
       },
       refresh() {
-        if (stale || day !== dayKey()) build(stale);
+        if (stale || again || day !== dayKey()) build(stale);
         else {
           f2.api.redraw();
           drawCover();
           drawRuler();
-          ctx2.topic(f2.api.id);
+          head2();
         }
       },
       // Rubriken wechseln, ohne erst zum Start zu gehen
@@ -2957,7 +3117,7 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     } });
     f2.focus({ preventScroll: true });
   }
-  var hue = (b) => {
+  var hue2 = (b) => {
     const c = fromBook(b)[0];
     return c ? color(c) : "";
   };
@@ -2971,18 +3131,23 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     const spine = (b) => {
       const cs = bookCards(b), r = cs.filter((c) => S.seen[c.id]).length, name2 = b.s || b.ti, k = [...b.id].reduce((n, x) => n * 31 + x.charCodeAt(0) >>> 0, 7);
       const by = author(b).replace(/ (und|and|u\. a\.).*$/, "").split(" ").at(-1), lines = Math.min(3, Math.ceil(name2.length * 7.9 / (138 + 7 * (k % 5) - by.length * 6)));
-      return `<button class="spine" style="--ac:${hue(b)};--h:${k % 5};--w:${25 + 16 * lines}px;--r:${Math.round(r / cs.length * 100)}%" data-book="${esc(b.id)}" aria-label="${esc(t("bookA")(b.ti, author(b), cs.length, r))}"><b>${esc(name2)}</b><small>${esc(by)}</small></button>`;
+      return `<button class="spine" style="--ac:${hue2(b)};--h:${k % 5};--w:${25 + 16 * lines}px;--r:${Math.round(r / cs.length * 100)}%" data-book="${esc(b.id)}" aria-label="${esc(t("bookA")(b.ti, author(b), cs.length, r))}"><b>${esc(name2)}</b><small>${esc(by)}</small></button>`;
     };
     return `<h2>${esc(t("shelf"))}</h2><p class="shd">${esc(t("shelfD")(all2.length))}</p>${[1, 2, 3].map((l) => {
       const bs = all2.filter((b) => b.lv === l).sort(shelfOrder);
       return bs.length ? `<div class="shl">${plates(l)}<span>${esc(t("lv")[l])}</span></div><div class="shelf">${bs.map(spine).join("")}</div>` : "";
     }).join("")}`;
   }
+  var weekRow = (b) => {
+    if (!S.settings.week) return "";
+    const w = week();
+    return w?.b.id === b.id ? `<p class="wkis">${icon("book")}${esc(t("weekIs")(w.i + 1))}</p>` : `<button class="chip wkm" data-wkm>${icon("book")}${esc(t("weekMake"))}</button>`;
+  };
   function bookSheet(id, ctx2) {
     const b = books.get(id);
     if (!b) return;
     const cs = bookCards(b), ids = cs.map((c) => c.id);
-    const body = () => `<div class="bookp" style="--ac:${hue(b)}"><p class="bya">${esc(author(b))}, ${b.y}${b.dt && lang() === "de" && b.dt !== b.ti ? `<br><small>${esc(t("edition")(b.dt))}</small>` : ""}</p><h3>${esc(t("takeaways"))}</h3>${keyHtml(b)}<h3>${esc(t("bookCards"))}</h3><div class="grid">${cs.map(tile).join("")}</div></div>`, pics = () => $$("[data-lz]", el2).forEach(fill);
+    const body = () => `<div class="bookp" style="--ac:${hue2(b)}"><p class="bya">${esc(author(b))}, ${b.y}${b.dt && lang() === "de" && b.dt !== b.ti ? `<br><small>${esc(t("edition")(b.dt))}</small>` : ""}</p>${weekRow(b)}<h3>${esc(t("takeaways"))}</h3>${keyHtml(b)}<h3>${esc(t("bookCards"))}</h3><div class="grid">${cs.map(tile).join("")}</div></div>`, pics = () => $$("[data-lz]", el2).forEach(fill);
     const el2 = sheet(b.ti, body(), { relang() {
       $(".body", el2).innerHTML = body();
       pics();
@@ -2990,6 +3155,14 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
     } });
     pics();
     el2.addEventListener("click", async (e) => {
+      if (e.target.closest("[data-wkm]")) {
+        setWeek(id);
+        ctx2.restack();
+        $(".body", el2).innerHTML = body();
+        pics();
+        toast(t("weekOn"));
+        return;
+      }
       const k = e.target.closest("[data-open]")?.dataset.open;
       if (k == null) return;
       await back();
@@ -3029,7 +3202,7 @@ ${plates2.length || r.done ? `<button class="go">${esc(r.done ? t("keepOn") : r.
       if (parts) list = parts.flatMap((x) => x[1]);
       ids = list.map((c) => c.id);
       const plain = !X2.q.trim() && !X2.topics.length && !X2.levels.length && !X2.unread && !col, hits = X2.q.trim() ? clips.filter((c) => matchText(X2.q, c.title + " " + c.text)) : [], bh = X2.q.trim() ? [...books.values()].filter((b) => matchText(X2.q, bookName(b))).slice(0, 6) : [];
-      $(".res", root).innerHTML = (plain && collections().length ? `<h2>${esc(t("collections"))}</h2><div class="cols">${collections().map((c) => `<button class="colc" data-col="${esc(c.id)}"><span class="fan" data-lz="${esc(c.cards.slice(0, 3).join(" "))}"></span><b>${esc(c.title[lang()])}</b><small>${esc(c.about[lang()])}</small></button>`).join("")}</div>` : "") + (plain ? shelves() + `<h2>${esc(t("table"))}</h2>${table()}` : "") + (bh.length ? `<h2>${esc(t("books"))}</h2><div class="list">${bh.map((b) => `<button class="line" data-book="${esc(b.id)}">${icon("book")}<span>${esc(b.ti)}<small>${esc(author(b))}, ${b.y}</small></span></button>`).join("")}</div>` : "") + (col ? `<div class="colhead"><button class="ib" data-col="" aria-label="${esc(t("back"))}">${icon("back")}</button><div><h2>${esc(col.title[lang()])}</h2><p>${esc(col.about[lang()])}</p></div></div>` : parts && ids.length ? "" : `<h2>${plain ? esc(t("cards")) : esc(t("results")(ids.length))}</h2>`) + (hits.length ? `<div class="list">${hits.map((c) => `<button class="line" data-clip="${esc(c.id)}">${icon("clips")}<span>${esc(c.title || c.text.slice(0, 70))}</span></button>`).join("")}</div>` : "") + (parts && ids.length ? parts.map(([l, cs]) => `<div class="lvh"><h2>${plates(l)}${esc(t("lv")[l])}<small>${esc(t("results")(cs.length))}</small></h2><p>${esc(t("lvD")[l])}</p></div><div class="grid">${cs.map((c) => tile(c, ids.indexOf(c.id))).join("")}</div>`).join("") : ids.length ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).join("")}</div>` : hits.length || bh.length ? "" : `<p class="empty">${esc(t("nothing"))}</p>`);
+      $(".res", root).innerHTML = (plain && collections().length ? `<h2>${esc(t("collections"))}</h2><div class="cols">${collections().map((c) => `<button class="colc" data-col="${esc(c.id)}"><span class="fan" data-lz="${esc(c.cards.slice(0, 3).join(" "))}"></span><b>${esc(c.title[lang()])}</b><small>${esc(c.about[lang()])}</small></button>`).join("")}</div>` : "") + (plain ? weekTile() + shelves() + `<h2>${esc(t("table"))}</h2>${table()}` : "") + (bh.length ? `<h2>${esc(t("books"))}</h2><div class="list">${bh.map((b) => `<button class="line" data-book="${esc(b.id)}">${icon("book")}<span>${esc(b.ti)}<small>${esc(author(b))}, ${b.y}</small></span></button>`).join("")}</div>` : "") + (col ? `<div class="colhead"><button class="ib" data-col="" aria-label="${esc(t("back"))}">${icon("back")}</button><div><h2>${esc(col.title[lang()])}</h2><p>${esc(col.about[lang()])}</p></div></div>` : parts && ids.length ? "" : `<h2>${plain ? esc(t("cards")) : esc(t("results")(ids.length))}</h2>`) + (hits.length ? `<div class="list">${hits.map((c) => `<button class="line" data-clip="${esc(c.id)}">${icon("clips")}<span>${esc(c.title || c.text.slice(0, 70))}</span></button>`).join("")}</div>` : "") + (parts && ids.length ? parts.map(([l, cs]) => `<div class="lvh"><h2>${plates(l)}${esc(t("lv")[l])}<small>${esc(t("results")(cs.length))}</small></h2><p>${esc(t("lvD")[l])}</p></div><div class="grid">${cs.map((c) => tile(c, ids.indexOf(c.id))).join("")}</div>`).join("") : ids.length ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).join("")}</div>` : hits.length || bh.length ? "" : `<p class="empty">${esc(t("nothing"))}</p>`);
       const cols = $(".cols", root);
       io = [lazy($$(".pic[data-lz]", root), root, "900px 0px"), cols && lazy($$(".fan[data-lz]", cols), cols, "0px 500px")];
     };
@@ -3248,7 +3421,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     }
     return a;
   };
-  var order = (ids) => shuffle(ids).sort((a, b) => {
+  var order2 = (ids) => shuffle(ids).sort((a, b) => {
     const r = (x) => {
       const q = S.quiz[x];
       return !q ? 1 : q.hit ? 2 : 0;
@@ -3312,7 +3485,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
         st.n = +d.n;
         save("settings");
       } else if (d.f != null) from = d.f || null;
-      else if ("start" in d) run2 = { ids: order(pool()).slice(0, st.n), i: 0, res: [], pick: [], opt: {}, shown: false };
+      else if ("start" in d) run2 = { ids: order2(pool()).slice(0, st.n), i: 0, res: [], pick: [], opt: {}, shown: false };
       else if ("hint" in d) run2.hint = true;
       else if ("rev" in d) run2.shown = true;
       else if (d.j) {
@@ -3362,6 +3535,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
       st.innerHTML = `<div class="setlist">
 <section><h2>${esc(t("perRound"))}</h2>${pick2("count", [[5, "5"], [7, "7"], [10, "10"]])}</section>
 <section><h2>${esc(t("guessT"))}</h2><p class="note">${esc(t("guessD"))}</p>${pick2("guess", [[1, t("on")], [0, t("off")]])}</section>
+<section><h2>${esc(t("week"))}</h2><p class="note">${esc(t("weekD"))}</p>${pick2("week", [[1, t("on")], [0, t("off")]])}</section>
 <section><h2>${esc(t("textSize"))}</h2>${pick2("text", [[0.92, t("small")], [1, t("normal")], [1.14, t("large")]])}</section>
 <section><h2>${esc(t("backup"))}</h2><p class="note">${esc(t("backupD"))} ${esc(S.meta.backup ? t("lastBackup")(new Date(S.meta.backup).toLocaleDateString(lang() === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" })) : t("noBackup"))}.</p><div class="btns two"><button class="btn" data-exp>${esc(t("doExport"))}</button><button class="btn" data-imp>${esc(t("doImport"))}</button></div>${persisted === false && !PREVIEW ? `<p class="note">${esc(t("storageNo"))}</p>` : ""}${memoryOnly ? `<p class="note warn">${esc(t("memOnly"))}</p>` : ""}</section>
 <section><h2>${esc(t("packs"))}</h2>${ordered().map((p) => `<div class="packrow"><div><b>${esc(p.title[lang()])}</b><small>${esc(t("packCards")(p.cards.length))}${p.src === "import" ? ", " + esc(t("packIn")) : ""}</small></div>${p.src === "import" ? `<button class="chip" data-rm="${esc(p.id)}">${esc(t("packRemove"))}</button>` : ""}</div>`).join("")}<button class="btn" data-imp>${icon("plus")}${esc(t("importPack"))}</button></section>
@@ -3385,6 +3559,7 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
         save("settings");
         applyLook();
         if (d.set === "count") ctx2.stale();
+        if (d.set === "week") ctx2.restack();
         draw();
       }
       if ("exp" in d) {
@@ -3451,11 +3626,11 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     langBtn,
     nav: () => frame(),
     read: (ids) => reader(ids, 0, ctx),
-    topic(id) {
+    topic(id, own) {
       const e = $("#topic"), c = id && card(id);
-      e.innerHTML = c ? headHtml(c, true) : "";
+      e.innerHTML = c ? headHtml(c, true) : own ? own[0] : "";
       e.disabled = !c;
-      e.style.color = c ? color(c) : "";
+      e.style.color = c ? color(c) : own ? own[1] : "";
       if (c) e.setAttribute("aria-label", `${topicName(c.topic)}, ${t("lv")[lvOf(c)]}. ${t("change")}`);
       else e.removeAttribute("aria-label");
     },
@@ -3472,6 +3647,9 @@ ${tab === "cards" ? `<div class="grid">${ids.map((id, k) => tile(card(id), k)).j
     stale() {
       isStale = true;
       todayV?.invalidate();
+    },
+    restack() {
+      todayV?.restack();
     },
     canInstall: () => !!prompt,
     async install() {
